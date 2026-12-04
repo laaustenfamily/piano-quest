@@ -303,7 +303,7 @@ main{padding:20px 0 48px}
     <ul><li>One lesson, new or replayed.</li><li>One song at her level, then the same song one level up.</li><li>Hit the daily goal of 50 notes to keep the streak going.</li></ul>
     <h3>Listening to a real piano</h3>
     <p>Claude's app viewer switches the microphone off for every app, and may block USB pianos too. To have Piano Quest listen to a real piano, open its own web address: <a href="https://laaustenfamily.github.io/piano-quest/" target="_blank" rel="noopener">laaustenfamily.github.io/piano-quest</a>.</p>
-    <ul><li><b>iPad:</b> open the link in Safari, tap Share → Add to Home Screen, and it opens like an app. Allow the microphone when asked. iPads can't connect USB pianos in a browser, so use the microphone.</li>
+    <ul><li><b>iPad:</b> open the link in Safari, tap Share → Add to Home Screen, and it opens like an app. Allow the microphone when asked. Safari and Chrome on iPad can't connect USB pianos, so use the microphone, or open the link in the free App Store app "Web MIDI Browser" to use a USB piano (needs a USB-C or Lightning-to-USB adapter).</li>
     <li><b>Computer:</b> open the link (or the saved piano-quest.html file) in Chrome or Edge. Both the microphone and "Connect USB piano" work there; USB is best for chords.</li>
     <li>The microphone hears one note at a time. For a chord, she can play its notes one after another.</li></ul>
     <p>The web address keeps its own progress on each device. Use the codes below to move her points, stars and songs across. Recordings need to be added again.</p>
@@ -723,7 +723,7 @@ $('#bReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.confirm){b.datase
 $('#bMidi').onclick=async()=>{ac();try{if(!navigator.requestMIDIAccess)throw 0;const acc=await navigator.requestMIDIAccess();let n=0;
   const hook=()=>{n=0;for(const inp of acc.inputs.values()){n++;inp.onmidimessage=ev=>{const [s,note,v]=ev.data;if((s&0xf0)===0x90&&v>0){keyEl[note]?.classList.add('on');setTimeout(()=>keyEl[note]?.classList.remove('on'),200);input(note,false)}}}};
   hook();acc.onstatechange=hook;toast(n?`Connected to ${n} keyboard${n>1?'s':''}. Play away!`:'No keyboard found. Plug it in by USB, then press the button again.')}
-  catch(e){toast(window.claude?'Claude\'s app viewer may block USB pianos. Piano Quest\'s own web address in Chrome or Edge on a computer can use them (see For parents).':(navigator.requestMIDIAccess?'No USB piano could be connected. Check the cable, then try again.':'This browser can\'t connect USB pianos (iPads can\'t). Use "Listen with microphone" instead.'))}};
+  catch(e){toast(window.claude?'Claude\'s app viewer may block USB pianos. Piano Quest\'s own web address in Chrome or Edge on a computer can use them (see For parents).':(navigator.requestMIDIAccess?'No USB piano could be connected. Check the cable, then try again.':'Safari and Chrome on iPad can\'t connect to USB pianos (Apple doesn\'t allow it). Use "Listen with microphone", or open this page in the free App Store app "Web MIDI Browser", which can.'))}};
 
 let micOn=false;
 $('#bMic').onclick=async()=>{const a=ac();if(!a)return;if(micOn){micOn=false;$('#bMic').textContent='Listen with microphone';$('#heard').textContent='';return}
