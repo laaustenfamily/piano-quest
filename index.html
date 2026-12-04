@@ -70,7 +70,7 @@ main{padding:20px 0 48px}
 .toggles{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:15px}
 .toggles label{display:flex;gap:6px;align-items:center;min-height:44px}
 .toggles input{width:22px;height:22px;accent-color:var(--blue)}
-.prompt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 18px;margin:10px 0;border:2px solid var(--line);position:relative}
+.prompt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border-radius:20px;padding:12px 18px;margin:10px 0;border:2px solid var(--line);position:relative}
 .prompt .say{font:800 clamp(24px,4vw,34px)/1.1 "Baloo 2",sans-serif}
 .prompt .say .m{color:var(--coral)}.prompt .say .c{color:var(--blue)}
 .prompt.shake{animation:shake .3s}
@@ -157,10 +157,38 @@ main{padding:20px 0 48px}
 @keyframes fly{to{transform:translateY(-40px);opacity:0}}
 .conf{position:fixed;top:-20px;width:12px;height:18px;z-index:30;border-radius:3px;animation:fall 2.2s linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--green);color:#fff;font-size:18px;padding:12px 18px;border-radius:14px;font-weight:700;max-width:min(92vw,560px);z-index:25;display:none}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--green);color:#fff;font-size:18px;padding:12px 18px;border-radius:14px;font-weight:700;max-width:min(92vw,560px);z-index:25;display:none;pointer-events:none}
 .toast.on{display:block}
-@media (prefers-reduced-motion:reduce){.xpfly,.conf,.prompt.shake{animation:none}.conf{display:none}}
-@media(max-width:600px){.hud{grid-template-columns:auto minmax(0,1fr)}.stats{grid-column:1/-1;justify-content:flex-start}.ring{width:60px;height:60px}.prompt{grid-template-columns:1fr}.lesson{grid-template-columns:48px minmax(0,1fr)}.lesson .dot{width:48px;height:48px;font-size:22px}.lesson button{grid-column:1/-1}.lesson:nth-child(even){margin-left:0}.chip{min-width:0;flex:1 1 40%}.syl .w{font-size:18px}.who h1{font-size:26px}.stat{min-width:0;flex:1 1 0;padding:6px 4px}.stat b{font-size:20px}.key.b .lab{display:none}.aud{grid-template-columns:1fr}.imp{padding:14px}}
+.buddy{width:62px;height:68px;transform-origin:50% 100%}
+.buddy svg{width:100%;height:100%;display:block}
+.buddy.hop{animation:hop .45s}.buddy.wob{animation:wob .4s}
+@keyframes hop{40%{transform:translateY(-12px) scale(1.04,.97)}}
+@keyframes wob{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+.pen{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:start}
+.scene{background:var(--card);border-radius:24px;border:2px solid var(--line);padding:14px;display:grid;gap:10px;position:sticky;top:10px}
+.scene svg{width:100%;height:auto;border-radius:18px;display:block}
+.scene input{font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);width:100%}
+#wardrobe h3{font-size:24px;margin:4px 0 10px}#wardrobe .items{margin-bottom:18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+.item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;border:2px solid var(--line);box-shadow:none;font-size:15px;line-height:1.2}
+.item svg{width:84px;height:92px;border-radius:12px}
+.item.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card))}
+.item.lock svg{filter:grayscale(1) opacity(.35)}
+.item small{font-weight:700;color:var(--soft);font-size:12px}
+.modal .pic svg{width:170px;height:auto;border-radius:18px;display:block;margin:6px auto 0}
+.imp.over{outline:4px dashed var(--blue);outline-offset:4px}
+.modal .box.rep{max-width:640px;max-height:96vh;overflow:auto}
+.rep h2{font-size:34px}
+#repImg{width:100%;max-height:64vh;object-fit:contain;border-radius:12px;border:2px solid var(--line);background:#fff8e1;margin-top:10px;min-height:120px}
+.histwrap{overflow-x:auto}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th,.hist td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.hist button{min-height:36px;padding:4px 12px}
+#report{z-index:22}
+@media print{body.printing>*:not(#report){display:none!important}body.printing #report{position:static;display:block;background:none;padding:0}body.printing #report .box{max-width:none;max-height:none;padding:0;background:none;overflow:visible}body.printing #report .box>*:not(img){display:none!important}body.printing #repImg{width:100%;max-height:none;border:0;margin:0}@page{margin:8mm}}
+@media(max-width:700px){.pen{grid-template-columns:1fr}.scene{position:static;max-width:420px}}
+@media (prefers-reduced-motion:reduce){.buddy.hop,.buddy.wob{animation:none}.xpfly,.conf,.prompt.shake{animation:none}.conf{display:none}}
+@media(max-width:600px){.hud{grid-template-columns:auto minmax(0,1fr)}.stats{grid-column:1/-1;justify-content:flex-start}.ring{width:60px;height:60px}.prompt{grid-template-columns:auto minmax(0,1fr)}.prompt .meter{grid-column:1/-1}.buddy{width:48px;height:52px}.lesson{grid-template-columns:48px minmax(0,1fr)}.lesson .dot{width:48px;height:48px;font-size:22px}.lesson button{grid-column:1/-1}.lesson:nth-child(even){margin-left:0}.chip{min-width:0;flex:1 1 40%}.syl .w{font-size:18px}.who h1{font-size:26px}.stat{min-width:0;flex:1 1 0;padding:6px 4px}.stat b{font-size:20px}.key.b .lab{display:none}.aud{grid-template-columns:1fr}.imp{padding:14px}}
 </style>
 </head>
 <body>
@@ -184,6 +212,7 @@ main{padding:20px 0 48px}
       <a href="#play" data-v="play">Play</a>
       <a href="#lessons" data-v="lessons">Lessons</a>
       <a href="#songs" data-v="songs">Songs</a>
+      <a href="#pet" data-v="pet">Penguin</a>
       <a href="#badges" data-v="badges">Badges</a>
       <a href="#parents" data-v="parents">For parents</a>
     </nav>
@@ -212,10 +241,11 @@ main{padding:20px 0 48px}
       <label><input type="checkbox" id="optLetters" checked> Letters on keys</label>
       <label><input type="checkbox" id="optHints" checked> Glowing key hints</label>
     </div>
-    <div class="prompt" id="prompt"><div class="say" id="say">Press a key to start</div><div class="meter"><span id="mProg">0 / 0</span><span id="mMiss">0 oops</span></div></div>
+    <div class="prompt" id="prompt"><div class="buddy" id="buddy" aria-hidden="true"></div><div class="say" id="say">Press a key to start</div><div class="meter"><span id="mProg">0 / 0</span><span id="mMiss">0 oops</span></div></div>
     <div class="sheet" id="sheet"></div>
     <div class="kbwrap"><div class="kb" id="kb" aria-label="Piano keyboard"></div></div>
     <div class="inputs">
+      <button class="alt" id="bReport">My practice poster</button>
       <span class="small">Tap the keys, use the computer keyboard (bottom row Z–M is low notes, A–L is the melody row), or connect a real piano:</span>
       <button id="bMidi">Connect USB piano</button>
       <button id="bMic">Listen with microphone</button><span class="small" id="heard" aria-live="polite"></span>
@@ -243,10 +273,10 @@ main{padding:20px 0 48px}
       </div>
 
       <div id="it-chart" class="form">
-        <div class="small">Paste a chart straight from Ultimate Guitar, a church chord sheet or a ChordPro file, or upload the file. Chords above the words, chords in [brackets], capo notes and section names like [Chorus] are all understood.</div>
+        <div class="small">Upload a PDF chord chart (from Ultimate Guitar, SongSelect, PraiseCharts or a church chord sheet), or paste the chart's text. On a computer you can drag the file straight onto this box. Chords above the words, chords in [brackets], capo notes and section names like [Chorus] are all understood.</div>
         <label for="aText"><b>Chord chart</b></label>
         <textarea id="aText" placeholder="[Verse 1]&#10;G               D&#10;Here is where you paste the chart&#10;Em             C&#10;chords on the line above the words"></textarea>
-        <div class="row"><button type="button" id="aUp">Upload a chart file</button><input type="file" id="aFile" accept=".txt,.cho,.crd,.pro,.chopro,.chordpro,text/plain" hidden><button type="button" class="alt" id="aRead">Read the chart</button></div>
+        <div class="row"><button type="button" class="go" id="aUp">Upload a PDF or text file</button><input type="file" id="aFile" accept=".pdf,application/pdf,.txt,.cho,.crd,.pro,.chopro,.chordpro,text/plain" hidden><button type="button" class="alt" id="aRead">Read the pasted chart</button><span class="small" id="aBusy" aria-live="polite"></span></div>
         <div class="err" id="aErr"></div>
         <div class="prev" id="aPrev" hidden>
           <label for="aTitle"><b>Song title</b></label><input id="aTitle" maxlength="80">
@@ -275,6 +305,19 @@ main{padding:20px 0 48px}
     </div>
   </section>
 
+  <section class="view" id="v-pet">
+    <div class="top"><div><h2 id="petTitle">Pip</h2><div class="small" id="petSub"></div></div></div>
+    <div class="pen">
+      <div class="scene">
+        <div id="petBig"></div>
+        <div class="bar"><i id="petBar" style="width:0%"></i></div>
+        <div class="small" id="petGrow"></div>
+        <label for="petName"><b>Penguin's name</b></label><input id="petName" maxlength="16" autocomplete="off">
+      </div>
+      <div><p class="small" style="margin-top:0">Your penguin grows as you earn XP. Unlock outfits by playing, then tap one to try it on. Tap it again to take it off.</p><div id="wardrobe"></div></div>
+    </div>
+  </section>
+
   <section class="view" id="v-badges">
     <div class="top"><div><h2>Badges</h2><div class="small">Collect them all.</div></div></div>
     <div class="badges" id="badgeGrid"></div>
@@ -295,6 +338,7 @@ main{padding:20px 0 48px}
     <h3>Adding pop, movie and worship songs</h3>
     <ul>
       <li><b>Ultimate Guitar and similar:</b> copy the whole chart and paste it in Songs → Add a song. Choose "Easiest piano key" if the chords are full of sharps and flats. If the chart says to use a capo, the app moves the chords so they match the recording.</li>
+      <li><b>PDF charts:</b> upload the PDF from Ultimate Guitar, SongSelect, PraiseCharts or your church. The app reads the words and chords and keeps each chord over the right word. A scanned or photographed PDF has no text in it, so those can't be read.</li>
       <li><b>Church chord sheets:</b> paste the text or upload the .txt/ChordPro file. Planning Center and SongSelect charts export as ChordPro.</li>
       <li><b>A recording:</b> choose an audio file you own and the app works out the chords by ear, then she plays along with it. YouTube can't be read directly, but you can save a YouTube link with any song so she can open it next to the chart.</li>
       <li>Songs she adds are for her own practice. Please don't share the page with copyrighted charts inside it.</li>
@@ -307,6 +351,10 @@ main{padding:20px 0 48px}
     <li><b>Computer:</b> open the link (or the saved piano-quest.html file) in Chrome or Edge. Both the microphone and "Connect USB piano" work there; USB is best for chords.</li>
     <li>The microphone hears one note at a time. For a chord, she can play its notes one after another.</li></ul>
     <p>The web address keeps its own progress on each device. Use the codes below to move her points, stars and songs across. Recordings need to be added again.</p>
+    <h3>Recent practice</h3>
+    <p id="weekSum" style="font-weight:700"></p>
+    <div id="history"></div>
+    <p class="small">Each practice session gets a poster showing what she played, what went well and what to work on next. A session ends after 45 minutes without playing, or when she taps "Finish this practice" on the poster.</p>
     <h3>Move progress between copies</h3>
     <div class="row"><button id="bExport">Copy progress code</button><span class="small" id="expMsg"></span></div>
     <textarea id="impCode" aria-label="Progress code" placeholder="Paste a progress code here" style="width:100%;min-height:80px;font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);margin-top:10px"></textarea>
@@ -318,7 +366,8 @@ main{padding:20px 0 48px}
   </section>
 </main>
 
-<div class="modal" id="modal"><div class="box"><h2 id="mTitle">Great job!</h2><div class="stars" id="mStars"></div><p id="mText"></p><div class="act"><button id="mAgain">Play again</button><button class="go" id="mNext">Next</button></div></div></div>
+<div class="modal" id="modal"><div class="box"><h2 id="mTitle">Great job!</h2><div class="stars" id="mStars"></div><div class="pic" id="mPic"></div><p id="mText"></p><div class="act"><button id="mAgain">Play again</button><button class="alt" id="mPoster">My poster</button><button class="go" id="mNext">Next</button></div></div></div>
+<div class="modal" id="report" role="dialog" aria-modal="true" aria-labelledby="repH"><div class="box rep"><h2 id="repH">My practice poster</h2><img id="repImg" alt=""><p class="small" id="repMsg" aria-live="polite"></p><div class="act"><button class="alt" id="repPrint">Print</button><button class="alt" id="repSave">Save picture</button><button id="repEnd">Finish this practice</button><button class="go" id="repClose">Close</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -369,6 +418,7 @@ function normalize(raw){let title='',capo=0;const out=[];const lines=raw.replace
     const cm=/^capo\s*[:\-]?\s*(\d+)/i.exec(T)||/^capo\s+on\s+(\d+)/i.exec(T);if(cm){capo=+cm[1];continue}
     if(!title&&!out.length&&T&&/ (-|–|by) /i.test(T)&&!/\[/.test(T)&&!isChordLine(L)){title=T.split(/ (?:-|–) /)[0].trim();continue}
     if(/^(title|song)\s*:/i.test(T)&&!title){title=T.replace(/^(title|song)\s*:\s*/i,'');continue}
+    if(/©|\bccli\b|all rights reserved|songselect|praisecharts|www\.|https?:\/\/|for use solely|used by permission|admin\. by|\bpage \d+ of \d+/i.test(T)&&!/\[/.test(T)&&!isChordLine(L))continue;
     if(/^(tuning|key|author|artist|difficulty|strumming|transpose|bpm|tempo|time|ccli|copyright|words and music|written by|page \d)/i.test(T))continue;
     if(/^[eBGDAEbgdae]\s?[|:]/.test(T)&&/[-–]{3}/.test(T))continue;
     if(SECT.test(T)){out.push('# '+T.replace(/[\[\]():]/g,'').trim());continue}
@@ -410,7 +460,7 @@ const RANKS=[[0,'Sprout'],[100,'Key Finder'],[250,'Note Hopper'],[450,'Melody Ma
 const GOAL=50;
 
 /* ---------- progress ---------- */
-const blank=()=>({name:'Player 1',xp:0,lessons:{},songs:{},days:{},notes:0,songsDone:0,custom:[],unlockAll:false,last:{type:'song',id:'brighter',L:1}});
+const blank=()=>({name:'Player 1',xp:0,lessons:{},songs:{},days:{},notes:0,songsDone:0,custom:[],unlockAll:false,last:{type:'song',id:'brighter',L:1},best:0,pet:{name:'Pip',wear:{bg:'ice'},seen:null,stage:null},sess:null,sessions:[]});
 let S=blank();
 try{const l=JSON.parse(localStorage.getItem('pianoQuest'));if(l&&typeof l==='object')S=Object.assign(blank(),l)}catch(e){}
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -419,7 +469,7 @@ const totalStars=s=>Object.values(s.songs).reduce((a,o)=>a+Object.values(o).redu
 function rankOf(xp){let i=0;while(i<RANKS.length-1&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],hi=RANKS[i+1]?RANKS[i+1][0]:lo+1000;return {i,t:RANKS[i][1],lo,hi,next:RANKS[i+1]?RANKS[i+1][1]:null}}
 const unlocked=L=>{const lv=LV[L-1];return !lv.need||S.unlockAll||!!S.lessons[lv.need]};
 const today=()=>dkey(new Date());
-function countNote(){S.notes++;const t=today();const was=S.days[t]||0;S.days[t]=was+1;if(was+1===GOAL)celebrate('Daily goal!',`${GOAL} notes today. Streak: ${streak(S)} day${streak(S)===1?'':'s'}!`,0,true)}
+function countNote(){S.notes++;const t=today();const was=S.days[t]||0;S.days[t]=was+1;const ss=touch();ss.notes++;ss.streak=streak(S);S.best=Math.max(S.best||0,ss.streak);if(was+1===GOAL)celebrate('Daily goal!',`${GOAL} notes today. Streak: ${streak(S)} day${streak(S)===1?'':'s'}!`,0,true)}
 
 let ref=null,writing=false,again=false,cloudT=null;
 function flush(){if(!ref)return;if(writing){again=true;return}writing=true;ref.set({state:JSON.parse(JSON.stringify(S))}).catch(()=>{}).finally(()=>{writing=false;if(again){again=false;flush()}})}
@@ -520,15 +570,16 @@ function scrollNow(sel){const now=document.querySelector(sel);if(!now)return;con
 
 function input(m,sound){if(sound)tone(m);if(!cur||listenT.length)return;if(cur.type==='audio'){auInput(m);return}const st=cur.steps[cur.i];if(!st)return;const pc=m%12;
   if(st.pcs.includes(pc)){cur.got.add(pc);flash(m,'ok');
-    if(st.pcs.every(p=>cur.got.has(p))){cur.i++;cur.got=new Set();cur.stepMiss=0;countNote();addXP(cur.type==='lesson'?3:2,true);
+    if(st.pcs.every(p=>cur.got.has(p))){cur.i++;cur.got=new Set();cur.stepMiss=0;countNote();buddy('hop');addXP(cur.type==='lesson'?3:2,true);
       if(cur.i>=cur.steps.length)finish();else showStep()}}
-  else{cur.miss++;cur.stepMiss++;flash(m,'bad');shake();showStep()}}
+  else{noteMiss(missKey(st));cur.miss++;cur.stepMiss++;flash(m,'bad');shake();buddy('wob');showStep()}}
 function shake(){const p=$('#prompt');p.classList.remove('shake');void p.offsetWidth;p.classList.add('shake')}
 function starsFor(miss,n){return miss===0?3:miss<=Math.max(2,Math.round(n*.12))?2:1}
 function finish(){const c=cur,n=c.steps.length;const stars=starsFor(c.miss,n);let xp,msg;
   if(c.type==='lesson'){const first=!S.lessons[c.id];S.lessons[c.id]=Math.max(+S.lessons[c.id]||0,stars);xp=first?40:10;const u=c.lesson.unlock;msg=first&&u?`You unlocked level ${u}: ${LV[u-1].t}!`:first?'New lesson complete!':'Practice makes progress!'}
   else{const r=recordSong(stars);xp=Math.round((15+n)*[1,1,1.5,2,2][c.L])+(r.better?stars*5:0);msg=r.better&&r.best?'New best score!':c.song.custom?CLV[c.L].t:`Level ${c.L}: ${LV[c.L-1].t}`}
-  paint([]);$('#say').textContent='Finished!';addXP(xp,false);save();celebrate(stars===3?'Perfect!':stars===2?'Great job!':'You did it!',`${msg} +${xp} XP`,stars)}
+  played(c.type==='lesson'?{t:c.lesson.t,lesson:true,stars,acc:Math.round(100*n/(n+c.miss)),id:c.id}:{t:c.song.t,lv:c.song.custom?CLV[c.L].t:`Level ${c.L}: ${LV[c.L-1].t}`,L:c.L,custom:!!c.song.custom,stars,acc:Math.round(100*n/(n+c.miss)),id:c.id});
+  paint([]);$('#say').textContent='Finished!';buddy('hop');addXP(xp,false);save();celebrate(stars===3?'Perfect!':stars===2?'Great job!':'You did it!',`${msg} +${xp} XP`,stars);flushLater()}
 function recordSong(stars){const o=S.songs[cur.id]=S.songs[cur.id]||{};const best=o[cur.L]||0;o[cur.L]=Math.max(best,stars);S.songsDone++;return {best,better:stars>best}}
 
 /* ---------- play-along with a recording ---------- */
@@ -555,29 +606,30 @@ function auTick(){const c=cur;if(!c||c.type!=='audio'||!au)return;const k=segAt(
   else $('#auTime').textContent=`${fmt(au.currentTime)} / ${fmt(au.duration||0)}`;
   if(!au.paused)raf=requestAnimationFrame(auTick)}
 function judge(k){const g=cur.song.segs[k];if(!g||g.t1-g.t0<.6)return;const el=document.querySelector(`#auStrip span[data-k="${k}"]`);cur.judged=(cur.judged||0)+1;
-  if(segPcs(g).every(p=>cur.got.has(p))){cur.hits=(cur.hits||0)+1;el?.classList.add('hit');countNote();addXP(2,true)}else el?.classList.add('miss')}
+  if(segPcs(g).every(p=>cur.got.has(p))){cur.hits=(cur.hits||0)+1;el?.classList.add('hit');countNote();buddy('hop');addXP(2,true)}else{el?.classList.add('miss');noteMiss(cur.L===2?'note '+nameFor(chordOf(g.c).r):'chord '+g.c)}}
 function auInput(m){const c=cur;if(!c.scoring||!au)return;const pc=m%12,t=au.currentTime,segs=c.song.segs,k=segAt(t);
   if(k>=0&&segPcs(segs[k]).includes(pc)){c.got.add(pc);flash(m,'ok');return}
   const nk=k>=0?k+1:segs.findIndex(x=>x.t0>t);const n=segs[nk];
   if(n&&n.t0-t<.45&&segPcs(n).includes(pc)){(c.nextGot=c.nextGot||new Set()).add(pc);flash(m,'ok');return}
-  c.miss++;c.stepMiss++;flash(m,'bad');auShow()}
+  c.miss++;c.stepMiss++;flash(m,'bad');buddy('wob');auShow()}
 function auStart(scoring){if(!au){toast('Choose the recording file first.');return}const c=cur;c.scoring=scoring;c.hits=0;c.judged=0;c.miss=0;c.k=-2;c.got=new Set();c.nextGot=new Set();
   document.querySelectorAll('#auStrip span').forEach(s=>s.classList.remove('hit','miss'));au.currentTime=0;au.playbackRate=+$('#speed').value/100;
   au.play().then(()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(auTick)}).catch(()=>toast('The recording could not play here. Try again, or use another file.'));$('#bListen').textContent=scoring?'Listen':'Stop listening'}
 function auEnd(){const c=cur;cancelAnimationFrame(raf);if(!c||c.type!=='audio')return;if(c.scoring&&c.k>=0)judge(c.k);const was=c.scoring;c.scoring=false;$('#bListen').textContent='Listen';auShow();
   if(!was||!c.judged)return;const pct=c.hits/c.judged;const stars=pct>=.85?3:pct>=.6?2:1;const r=recordSong(stars);const xp=Math.round((20+c.hits)*(c.L===4?2:1.5))+(r.better?stars*5:0);
-  addXP(xp,false);save();celebrate(stars===3?'Perfect!':stars===2?'Great job!':'You did it!',`You hit ${c.hits} of ${c.judged} chords (${Math.round(pct*100)}%). +${xp} XP`,stars)}
+  played({t:c.song.t,lv:CLV[c.L].t+' (play-along)',L:c.L,custom:true,stars,acc:Math.round(pct*100),id:c.id});
+  addXP(xp,false);save();celebrate(stars===3?'Perfect!':stars===2?'Great job!':'You did it!',`You hit ${c.hits} of ${c.judged} chords (${Math.round(pct*100)}%). +${xp} XP`,stars);flushLater()}
 
 /* ---------- reward ---------- */
 let lastRank=rankOf(S.xp).i;
-function addXP(n,small){S.xp+=n;const f=document.createElement('span');f.className='xpfly';f.textContent='+'+n;$('#prompt').append(f);setTimeout(()=>f.remove(),950);
-  const r=rankOf(S.xp);if(r.i>lastRank){lastRank=r.i;celebrate('Level up!',`You are now a ${r.t}!`,0,small)}renderHUD();checkBadges();save()}
+function addXP(n,small){S.xp+=n;const ss=sess();ss.xp+=n;ss.rank1=rankOf(S.xp).i;const f=document.createElement('span');f.className='xpfly';f.textContent='+'+n;$('#prompt').append(f);setTimeout(()=>f.remove(),950);
+  const r=rankOf(S.xp);if(r.i>lastRank){lastRank=r.i;if(small)celebrate('Level up!',`You are now a ${r.t}!`,0,true);else later.push(['Level up!',`You are now a ${r.t}!`,0,false])}renderHUD();checkBadges();save()}
 const queue=[];
-function celebrate(title,text,stars,quick){if(quick){toast(title+' '+text);confetti(16);return}queue.push({title,text,stars});if(queue.length===1)showModal()}
-function showModal(){const q=queue[0];if(!q)return;$('#mTitle').textContent=q.title;$('#mStars').textContent=q.stars?'★'.repeat(q.stars)+'☆'.repeat(3-q.stars):'';$('#mText').textContent=q.text;$('#modal').classList.add('on');confetti();$('#mNext').focus()}
+function celebrate(title,text,stars,quick,pic){if(quick){toast(title+' '+text,true);confetti(16);return}queue.push({title,text,stars,pic});if(queue.length===1)showModal()}
+function showModal(){const q=queue[0];if(!q)return;$('#mTitle').textContent=q.title;$('#mStars').textContent=q.stars?'★'.repeat(q.stars)+'☆'.repeat(3-q.stars):'';$('#mText').textContent=q.text;$('#mPic').innerHTML=q.pic||'';$('#mPic').hidden=!q.pic;$('#mPoster').hidden=!q.stars;$('#mAgain').hidden=!q.stars;$('#modal').classList.add('on');confetti();$('#mNext').focus()}
 function closeModal(){queue.shift();$('#modal').classList.remove('on');if(queue.length)setTimeout(showModal,200)}
 $('#mAgain').onclick=()=>{closeModal();load(cur.type==='audio'?'song':cur.type,cur.id,cur.L)};
-$('#mNext').onclick=()=>{closeModal();if(queue.length)return;if(cur.type==='lesson'){const nx=LESSONS[LESSONS.indexOf(cur.lesson)+1];nx?load('lesson',nx.id):go('songs')}else if(!cur.song.custom&&cur.L<4&&unlocked(cur.L+1))load('song',cur.id,cur.L+1);else go('songs')};
+$('#mNext').onclick=()=>{closeModal();if(queue.length||location.hash!=='#play')return;if(cur.type==='lesson'){const nx=LESSONS[LESSONS.indexOf(cur.lesson)+1];nx?load('lesson',nx.id):go('songs')}else if(!cur.song.custom&&cur.L<4&&unlocked(cur.L+1))load('song',cur.id,cur.L+1);else go('songs')};
 function confetti(n=46){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#ff5a6e','#2f7bff','#18b864','#ffb703','#a259ff'];for(let i=0;i<n;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDelay=Math.random()*.6+'s';document.body.append(d);setTimeout(()=>d.remove(),3200)}}
 
 const anyLevel=(s,f)=>Object.values(s.songs).some(o=>Object.entries(o).some(([k,v])=>f(+k,v)));
@@ -589,7 +641,7 @@ const BADGES=[
 ['Carol singer','Finish 3 Christmas carols',s=>SONGS.filter(x=>x.group==='xmas'&&s.songs[x.id]).length>=3],['3-day streak','Practise 3 days in a row',s=>streak(s)>=3],['7-day streak','Practise 7 days in a row',s=>streak(s)>=7],
 ['Quest complete','Finish every lesson',s=>LESSONS.every(l=>s.lessons[l.id])],['My own song','Add a song',s=>s.custom.length>0],['Play-along','Finish a song with a recording',s=>s.custom.some(c=>c.kind==='audio'&&s.songs[c.id])]];
 let hadBadges=new Set(BADGES.filter(b=>b[2](S)).map(b=>b[0]));
-function checkBadges(){for(const b of BADGES)if(b[2](S)&&!hadBadges.has(b[0])){hadBadges.add(b[0]);celebrate('New badge!',`${b[0]} – ${b[1]}`,0,true)}}
+function checkBadges(){for(const b of BADGES)if(b[2](S)&&!hadBadges.has(b[0])){hadBadges.add(b[0]);sess().badges.push(b[0]);celebrate('New badge!',`${b[0]} – ${b[1]}`,0,true)}checkUnlocks()}
 const BCOL=['#ff5a6e','#2f7bff','#18b864','#ffb703','#a259ff','#ff8c42'];
 function badgeSvg(i){const c=BCOL[i%BCOL.length],pts=5+(i%3),R=30,r=22;let p='';for(let k=0;k<pts*2;k++){const a=Math.PI*k/pts-Math.PI/2,rr=k%2?r:R;p+=`${(42+rr*Math.cos(a)).toFixed(1)},${(40+rr*Math.sin(a)).toFixed(1)} `}
   return `<svg viewBox="0 0 84 84" aria-hidden="true"><path d="M30 58 L24 82 L36 76 L42 84 L44 62Z M54 58 L60 82 L48 76 L42 84 L40 62Z" fill="${c}" opacity=".7"/><polygon points="${p}" fill="${c}"/><circle cx="42" cy="40" r="16" fill="#fff" opacity=".9"/><path d="M38 48 a4 3.4 0 1 1 0-.1 V30 l9 -3 v4 l-6 2 V48" fill="${c}"/></svg>`}
@@ -607,11 +659,11 @@ function songCard(s,custom){const o=S.songs[s.id]||{};const lvls=custom?[2,4]:[1
 function renderSongs(){$('#songGrid').innerHTML=SONGS.filter(s=>!s.group).map(s=>songCard(s,false)).join('');$('#xmasGrid').innerHTML=SONGS.filter(s=>s.group==='xmas').map(s=>songCard(s,false)).join('');
   $('#mineGrid').innerHTML=S.custom.length?S.custom.map(c=>songCard({id:c.id,t:c.t,who:c.kind==='audio'?'Recording · play along':'Chord chart'},true)).join(''):'<p class="small">No songs yet. Add one from a chord chart or a recording below.</p>'}
 function renderBadges(){$('#badgeGrid').innerHTML=BADGES.map((b,i)=>`<div class="badge${b[2](S)?'':' off'}">${badgeSvg(i)}<b>${esc(b[0])}</b><span class="small">${esc(b[1])}</span></div>`).join('')}
-function renderAll(){renderHUD();renderLessons();renderSongs();renderBadges();$('#nameIn').value=S.name;$('#optUnlock').checked=!!S.unlockAll;if(cur)renderPlay()}
-const VIEWS=['play','lessons','songs','badges','parents'];
+function renderAll(){renderHUD();renderLessons();renderSongs();renderBadges();renderPet();renderBuddy();renderHistory();$('#nameIn').value=S.name;$('#optUnlock').checked=!!S.unlockAll;if(cur)renderPlay()}
+const VIEWS=['play','lessons','songs','pet','badges','parents'];
 function go(v){if(!VIEWS.includes(v))v='play';if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   VIEWS.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);$(`nav a[data-v="${x}"]`).classList.toggle('on',x===v)});
-  if(v==='lessons')renderLessons();if(v==='songs')renderSongs();if(v==='badges')renderBadges();if(v!=='play')stopAll()}
+  if(v==='lessons')renderLessons();if(v==='songs')renderSongs();if(v==='badges')renderBadges();if(v==='pet'){renderPet();flushLater()}if(v==='parents')renderHistory();if(v!=='play')stopAll()}
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 
 /* ---------- listen (synth) ---------- */
@@ -660,7 +712,7 @@ function showImp(){const s={ev:imp.ev,shift:imp.shift,custom:true};const ch=chor
 const pShift=n=>{imp.shift=((n%12)+18)%12-6;showImp()};
 $('#aRead').onclick=readChart;$('#pUp').onclick=()=>pShift(imp.shift+1);$('#pDown').onclick=()=>pShift(imp.shift-1);$('#pEasy').onclick=()=>pShift(easyShift(chordList(imp.ev,0),0));$('#pOrig').onclick=()=>pShift(imp.capo||0);
 $('#aUp').onclick=()=>$('#aFile').click();
-$('#aFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>500000){$('#aErr').textContent='That file is too big to be a chord chart.';return}$('#aText').value=await f.text();if(!$('#aTitle').value)$('#aTitle').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,80);readChart();e.target.value=''};
+$('#aFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)chartFile(f)};
 $('#aSave').onclick=()=>{if(!imp)return;const t=$('#aTitle').value.trim();if(!t){$('#aErr2').textContent='Give the song a title.';$('#aTitle').focus();return}$('#aErr2').textContent='';
   const id=newId();S.custom.push({id,t,kind:'chart',text:imp.text.slice(0,20000),capo:imp.capo,shift:imp.shift,link:cleanLink($('#aLink').value)});save();checkBadges();
   imp=null;$('#aPrev').hidden=true;['#aText','#aTitle','#aLink'].forEach(s=>$(s).value='');renderSongs();load('song',id,2)};
@@ -668,10 +720,11 @@ $('#aSave').onclick=()=>{if(!imp)return;const t=$('#aTitle').value.trim();if(!t)
 /* recording import: chords by ear */
 let rec=null;
 $('#rUp').onclick=()=>$('#rFile').click();
-$('#rFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;$('#rErr').textContent='';$('#rPrev').hidden=true;$('#rName').textContent=f.name;$('#rProgWrap').hidden=false;
+$('#rFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)recFile(f)};
+async function recFile(f){$('#rErr').textContent='';$('#rPrev').hidden=true;$('#rName').textContent=f.name;$('#rProgWrap').hidden=false;
   if(!$('#rTitle').value)$('#rTitle').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,80);
   try{const r=await analyse(f,p=>{$('#rProg').style.width=Math.round(p*100)+'%';$('#rProgT').textContent=p<1?`Listening for chords… ${Math.round(p*100)}%`:'Done!'});rec={...r,file:f};showRec()}
-  catch(err){$('#rErr').textContent='That file could not be read. Try an MP3 or WAV.';$('#rProgWrap').hidden=true}};
+  catch(err){$('#rErr').textContent='That file could not be read. Try an MP3 or WAV.';$('#rProgWrap').hidden=true}}
 function showRec(){$('#rProgWrap').hidden=true;$('#rInfo').textContent=`${fmt(rec.dur)} long · sounds like the key of ${rec.key} · ${rec.segs.length} chord changes found. Tap Save, then press Listen to check how it sounds.`;
   $('#rStrip').innerHTML=rec.segs.map(g=>`<span>${esc(g.c)}<small>${fmt(g.t0)}</small></span>`).join('');
   $('#rEdit').innerHTML=rec.segs.map((g,i)=>`<label>${fmt(g.t0)}<input data-g="${i}" value="${esc(g.c)}" maxlength="10" aria-label="Chord at ${fmt(g.t0)}"></label>`).join('');$('#rPrev').hidden=false}
@@ -750,10 +803,246 @@ $('#bExport').onclick=async()=>{const code='PQ1:'+btoa(unescape(encodeURICompone
 $('#bImport').onclick=()=>{const b=$('#bImport');try{const v=$('#impCode').value.trim();if(!v.startsWith('PQ1:'))throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(v.slice(4)))));if(!o||typeof o!=='object'||typeof o.xp!=='number')throw 0;
   if(!b.dataset.confirm&&S.xp>0){b.dataset.confirm=1;b.textContent='Tap again to replace this copy\'s progress';return}delete b.dataset.confirm;b.textContent='Load progress code';S=Object.assign(blank(),o);save();flush();start({});go('parents');$('#impMsg').textContent='Progress loaded!';$('#impCode').value=''}
   catch(e){$('#impMsg').textContent='That code did not work. Copy the whole code and try again.'}};
-let toastT;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),5000)}
+let toastT=0;const tq=[];
+function showT(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>{const n=tq.shift();if(n!=null)showT(n);else el.classList.remove('on')},tq.length?2800:4800)}
+function toast(t,q){if(q&&$('#toast').classList.contains('on'))tq.push(t);else{if(!q)tq.length=0;showT(t)}}
+
+/* ---------- Pip the penguin ---------- */
+const STAGES=[{n:'Egg',r:0},{n:'Chick',r:1},{n:'Young penguin',r:3},{n:'Emperor penguin',r:6}];
+const stageOf=ri=>ri>=6?3:ri>=3?2:ri>=1?1:0;
+const PK='#23304f',PB='#fffaf0',PO='#ff9f1c';
+const starPts=(cx,cy,R,r)=>{let p='';for(let k=0;k<10;k++){const a=Math.PI*k/5-Math.PI/2,q=k%2?r:R;p+=`${(cx+q*Math.cos(a)).toFixed(1)},${(cy+q*Math.sin(a)).toFixed(1)} `}return p};
+const HATS={
+beanie:'<path d="M-40 -158Q-40 -204 0 -204Q40 -204 40 -158Z" fill="#ff5a6e"/><rect x="-45" y="-166" width="90" height="16" rx="8" fill="#c23447"/><circle cx="0" cy="-206" r="10" fill="#fff"/>',
+party:'<g transform="rotate(-12 0 -170)"><path d="M-26 -166L0 -226L26 -166Z" fill="#2f7bff"/><path d="M-17 -186H17M-9 -204H9" stroke="#ffcc2e" stroke-width="6"/><circle cx="0" cy="-228" r="8" fill="#ff5a6e"/></g>',
+phones:'<path d="M-54 -132Q-54 -198 0 -198Q54 -198 54 -132" fill="none" stroke="#a259ff" stroke-width="10"/><rect x="-66" y="-152" width="22" height="38" rx="10" fill="#a259ff"/><rect x="44" y="-152" width="22" height="38" rx="10" fill="#a259ff"/>',
+santa:'<path d="M-42 -162Q-34 -214 8 -210Q42 -206 56 -178L44 -160Z" fill="#e63946"/><rect x="-47" y="-172" width="94" height="18" rx="9" fill="#fff"/><circle cx="56" cy="-178" r="11" fill="#fff"/>',
+tophat:'<rect x="-30" y="-228" width="60" height="62" rx="5" fill="#1b1530"/><rect x="-30" y="-188" width="60" height="11" fill="#ff5a6e"/><rect x="-48" y="-172" width="96" height="11" rx="5" fill="#1b1530"/>',
+crown:'<path d="M-38 -164L-38 -204L-19 -184L0 -212L19 -184L38 -204L38 -164Z" fill="#ffb703" stroke="#d98e00" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="-178" r="6" fill="#ff5a6e"/><circle cx="-22" cy="-174" r="4" fill="#2f7bff"/><circle cx="22" cy="-174" r="4" fill="#18b864"/>'};
+const NECK={
+scarf:'<path d="M-60 -112Q0 -90 60 -112L60 -94Q0 -72 -60 -94Z" fill="#18b864"/><path d="M22 -92L40 -96L48 -50L30 -48Z" fill="#119a52"/><path d="M-40 -104L-37 -89M-10 -97L-8 -82M20 -99L22 -85" stroke="#fff" stroke-width="4"/>',
+bow:'<path d="M0 -97L-24 -111L-24 -83Z M0 -97L24 -111L24 -83Z" fill="#2f7bff"/><circle cx="0" cy="-97" r="7" fill="#1d55b8"/>'};
+const FACE={
+shades:'<rect x="-36" y="-147" width="32" height="22" rx="9" fill="#1b1530"/><rect x="4" y="-147" width="32" height="22" rx="9" fill="#1b1530"/><path d="M-5 -138H5" stroke="#1b1530" stroke-width="4"/><path d="M-30 -140l8 -3M10 -140l8 -3" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+starglass:`<polygon points="${starPts(-19,-136,21,10)}" fill="#ffcc2e" fill-opacity=".45" stroke="#ff5a6e" stroke-width="4" stroke-linejoin="round"/><polygon points="${starPts(19,-136,21,10)}" fill="#ffcc2e" fill-opacity=".45" stroke="#ff5a6e" stroke-width="4" stroke-linejoin="round"/>`};
+let keys='';for(let i=0;i<9;i++)keys+=`<rect x="${-56+i*11}" y="-72" width="9" height="24" rx="2" fill="#fff"/>`;
+const HOLD={
+mic:'<path d="M58 -64L74 -104" stroke="#1b1530" stroke-width="9" stroke-linecap="round"/><circle cx="77" cy="-112" r="13" fill="#c0c6d8"/><path d="M68 -116h18M68 -108h18" stroke="#8c93a8" stroke-width="2"/>',
+keytar:`<g transform="rotate(-16 0 -60)"><rect x="-66" y="-78" width="124" height="38" rx="13" fill="#ff5a6e"/>${keys}<rect x="56" y="-70" width="44" height="14" rx="6" fill="#c23447"/></g>`};
+let flakes='';for(let i=0;i<22;i++)flakes+=`<circle cx="${(i*67)%220}" cy="${(i*41)%190+6}" r="${2+i%3}" fill="#fff" opacity=".85"/>`;
+let twinkles='';for(let i=0;i<14;i++)twinkles+=`<circle cx="${(i*53+20)%220}" cy="${(i*29)%120+8}" r="${1.5+i%2}" fill="#fff"/>`;
+const BGS={
+ice:'<rect width="220" height="240" fill="#cfeaff"/><circle cx="184" cy="38" r="20" fill="#fff3b0"/><path d="M-4 204L34 118L62 152L92 104L128 204Z" fill="#eef8ff" stroke="#b9dcf5" stroke-width="3"/><rect y="204" width="220" height="36" fill="#eef8ff"/><path d="M0 204H220" stroke="#b9dcf5" stroke-width="3"/>',
+snow:`<rect width="220" height="240" fill="#24396b"/><circle cx="182" cy="36" r="16" fill="#fff3b0"/><circle cx="189" cy="31" r="14" fill="#24396b"/>${flakes}<path d="M0 206Q60 192 120 204T220 200V240H0Z" fill="#fff"/>`,
+stage:`<rect width="220" height="240" fill="#2b1747"/><path d="M84 0H136L206 240H14Z" fill="#fff3b0" opacity=".22"/>${twinkles}<rect y="206" width="220" height="34" fill="#a0522d"/><path d="M0 206H220" stroke="#6e3417" stroke-width="4"/><path d="M0 0H220V22Q165 38 110 22Q55 38 0 22Z" fill="#c2213a"/>`,
+aurora:`<rect width="220" height="240" fill="#0f1f3d"/>${twinkles}<path d="M-10 74Q50 30 110 70T230 56" fill="none" stroke="#3ef0a0" stroke-width="20" opacity=".55"/><path d="M-10 106Q60 70 120 104T230 92" fill="none" stroke="#b36bff" stroke-width="13" opacity=".5"/><rect y="206" width="220" height="34" fill="#e8f4ff"/>`};
+const EGG='<ellipse cx="0" cy="-64" rx="52" ry="64" fill="#fffaf0" stroke="#e6d6ad" stroke-width="4"/><circle cx="-18" cy="-86" r="7" fill="#9fd3ff"/><circle cx="20" cy="-48" r="9" fill="#9fd3ff"/><circle cx="16" cy="-100" r="5" fill="#ffc2cc"/><circle cx="-24" cy="-34" r="6" fill="#ffc2cc"/><path d="M-30 -70l10 8l8 -10l9 9l9 -8l10 8" fill="none" stroke="#c9b787" stroke-width="3" stroke-linejoin="round"/>';
+function penguinBody(st){const kid=st===1,dark=kid?'#7d8699':PK,er=kid?8:7;let h='';
+  h+=`<ellipse cx="-22" cy="-2" rx="19" ry="8" fill="${PO}"/><ellipse cx="22" cy="-2" rx="19" ry="8" fill="${PO}"/>`;
+  h+=`<ellipse cx="-60" cy="-80" rx="15" ry="42" fill="${dark}" transform="rotate(16 -60 -80)"/><ellipse cx="60" cy="-80" rx="15" ry="42" fill="${dark}" transform="rotate(-16 60 -80)"/>`;
+  h+=`<ellipse cx="0" cy="-88" rx="64" ry="88" fill="${dark}"/>`;
+  if(kid)h+=`<path d="M-10 -172Q-6 -196 2 -176Q8 -194 12 -172" fill="${dark}"/>`;
+  h+=`<ellipse cx="0" cy="-66" rx="46" ry="62" fill="${PB}"/><circle cx="-18" cy="-134" r="22" fill="${PB}"/><circle cx="18" cy="-134" r="22" fill="${PB}"/>`;
+  if(st===3)h+='<ellipse cx="-48" cy="-128" rx="8" ry="15" fill="#ffcf3f" transform="rotate(-20 -48 -128)"/><ellipse cx="48" cy="-128" rx="8" ry="15" fill="#ffcf3f" transform="rotate(20 48 -128)"/><ellipse cx="0" cy="-104" rx="28" ry="9" fill="#ffe08a" opacity=".8"/>';
+  h+=`<circle cx="-18" cy="-136" r="${er}" fill="#1b1530"/><circle cx="18" cy="-136" r="${er}" fill="#1b1530"/><circle cx="-15.5" cy="-139" r="2.6" fill="#fff"/><circle cx="20.5" cy="-139" r="2.6" fill="#fff"/>`;
+  h+=`<circle cx="-33" cy="-118" r="7" fill="#ff9fb0" opacity=".7"/><circle cx="33" cy="-118" r="7" fill="#ff9fb0" opacity=".7"/><path d="M-11 -124Q0 -130 11 -124L0 -108Z" fill="${PO}"/>`;
+  return h}
+function penguinSVG(o){const st=o.stage||0,w=o.wear||{},sc=[.9,.66,.84,1][st];let h='';
+  if(o.bg)h+=BGS[w.bg]||BGS.ice;
+  h+=`<g transform="translate(110 234) scale(${sc})">`;
+  if(st===0){h+=EGG;if(HATS[w.hat])h+=`<g transform="translate(0 48)">${HATS[w.hat]}</g>`}
+  else{h+=penguinBody(st);if(NECK[w.neck])h+=NECK[w.neck];if(FACE[w.face])h+=FACE[w.face];if(HOLD[w.hold])h+=HOLD[w.hold];if(HATS[w.hat])h+=HATS[w.hat]}
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240"${o.size?` width="${o.size}" height="${Math.round(o.size*240/220)}"`:''} role="img" aria-label="${esc(o.label||'Penguin')}">${h}</g></svg>`}
+const ITEMS=[
+{id:'beanie',slot:'hat',n:'Cosy beanie',need:'Reach Key Finder rank',ok:s=>rankOf(s.xp).i>=1},
+{id:'party',slot:'hat',n:'Party hat',need:'Finish any song',ok:s=>s.songsDone>0},
+{id:'phones',slot:'hat',n:'Headphones',need:'Play 100 correct notes',ok:s=>s.notes>=100},
+{id:'santa',slot:'hat',n:'Santa hat',need:'Finish a Christmas carol',ok:s=>SONGS.some(x=>x.group==='xmas'&&s.songs[x.id])},
+{id:'tophat',slot:'hat',n:'Top hat',need:'Reach Chord Explorer rank',ok:s=>rankOf(s.xp).i>=4},
+{id:'crown',slot:'hat',n:'Golden crown',need:'Reach Band Ready rank',ok:s=>rankOf(s.xp).i>=7},
+{id:'shades',slot:'face',n:'Cool shades',need:'Get 3 stars on a song',ok:s=>anyLevel(s,(k,v)=>v>=3)},
+{id:'starglass',slot:'face',n:'Star glasses',need:'Practise 7 days in a row',ok:s=>(s.best||0)>=7},
+{id:'scarf',slot:'neck',n:'Snow scarf',need:'Practise 3 days in a row',ok:s=>(s.best||0)>=3},
+{id:'bow',slot:'neck',n:'Bow tie',need:'Finish a song at level 4',ok:s=>anyLevel(s,k=>k===4)},
+{id:'mic',slot:'hold',n:'Microphone',need:'Finish a hymn',ok:s=>!!(s.songs.grace||s.songs.doxology||s.songs.joyful)},
+{id:'keytar',slot:'hold',n:'Keytar',need:'Finish "The four-chord pop loop"',ok:s=>!!s.lessons.pop},
+{id:'ice',slot:'bg',n:'Ice floe',need:'',ok:()=>true},
+{id:'snow',slot:'bg',n:'Snowy night',need:'Finish 3 Christmas carols',ok:s=>SONGS.filter(x=>x.group==='xmas'&&s.songs[x.id]).length>=3},
+{id:'stage',slot:'bg',n:'Concert stage',need:'Reach Song Builder rank',ok:s=>rankOf(s.xp).i>=5},
+{id:'aurora',slot:'bg',n:'Northern lights',need:'Play 1,000 correct notes',ok:s=>s.notes>=1000}];
+const SLOTS=[['hat','Hats'],['face','Glasses'],['neck','Neckwear'],['hold','Holding'],['bg','Backgrounds']];
+const later=[];
+function flushLater(){while(later.length)celebrate(...later.shift())}
+const growName=st=>st===1?'a chick':st===2?'a young penguin':'an emperor penguin';
+function petInit(){if(!S.pet||typeof S.pet!=='object')S.pet=blank().pet;const p=S.pet;if(!p.wear||typeof p.wear!=='object')p.wear={bg:'ice'};if(!p.name)p.name='Pip';
+  S.best=Math.max(S.best||0,streak(S));const st=stageOf(rankOf(S.xp).i);
+  if(!Array.isArray(p.seen)){p.seen=ITEMS.filter(i=>i.ok(S)).map(i=>i.id);p.stage=st;save();setTimeout(()=>toast(`Meet ${p.name}, your penguin buddy! ${p.name} grows as you earn XP. Dress ${p.name} up in the Penguin tab.`),900)}
+  if(p.stage==null||p.stage>st)p.stage=st}
+function checkUnlocks(){const p=S.pet;if(!p||!Array.isArray(p.seen))return;S.best=Math.max(S.best||0,streak(S));
+  for(const it of ITEMS)if(!p.seen.includes(it.id)&&it.ok(S)){p.seen.push(it.id);sess().unlocks.push(it.n);celebrate(`${p.name} unlocked`,`the ${it.n}! Dress ${p.name} in the Penguin tab.`,0,true)}
+  const st=stageOf(rankOf(S.xp).i);if(st>p.stage){p.stage=st;later.push([`${p.name} grew!`,`${p.name} is now ${growName(st)}! Keep playing to grow and unlock more.`,0,false,penguinSVG({stage:st,wear:p.wear,bg:true,label:p.name})]);renderBuddy()}}
+function renderBuddy(){const b=$('#buddy');if(b&&S.pet)b.innerHTML=penguinSVG({stage:S.pet.stage||0,wear:S.pet.wear,label:S.pet.name})}
+function buddy(cls){const b=$('#buddy');if(!b)return;b.classList.remove('hop','wob');void b.offsetWidth;b.classList.add(cls)}
+function renderPet(){const p=S.pet;if(!p)return;const st=p.stage||0;
+  $('#petBig').innerHTML=penguinSVG({stage:st,wear:p.wear,bg:true,label:`${p.name} the penguin`});
+  $('#petTitle').textContent=p.name;$('#petSub').textContent=`${STAGES[st].n} · ${ITEMS.filter(i=>i.ok(S)).length} of ${ITEMS.length} outfits unlocked`;
+  const nx=STAGES[st+1];
+  if(nx){const lo=RANKS[STAGES[st].r][0],hi=RANKS[nx.r][0];$('#petBar').style.width=Math.max(2,Math.min(100,(S.xp-lo)/(hi-lo)*100))+'%';$('#petGrow').textContent=`${Math.max(0,hi-S.xp)} XP until ${p.name} ${st===0?'hatches':'grows into '+growName(st+1)} (at ${RANKS[nx.r][1]} rank)`}
+  else{$('#petBar').style.width='100%';$('#petGrow').textContent=`${p.name} is fully grown! Keep unlocking outfits.`}
+  if(document.activeElement!==$('#petName'))$('#petName').value=p.name;
+  $('#wardrobe').innerHTML=SLOTS.map(([sl,t])=>`<h3>${t}</h3><div class="items">${ITEMS.filter(i=>i.slot===sl).map(it=>{const ok=it.ok(S),on=p.wear[sl]===it.id;const w=sl==='bg'?{bg:it.id}:{[sl]:it.id};
+    return `<button class="item${on?' on':''}${ok?'':' lock'}" data-item="${it.id}" aria-pressed="${on}">${penguinSVG({stage:sl==='hat'||sl==='bg'?st:Math.max(st,1),wear:w,bg:sl==='bg',label:it.n})}<b>${esc(it.n)}</b>${ok?(on?'<small>Wearing</small>':''):`<small>Locked: ${esc(it.need)}</small>`}</button>`}).join('')}</div>`).join('')}
+
+/* ---------- practice sessions and the poster ---------- */
+const GAP=45*60e3;
+function sess(){const n=Date.now();if(S.sess&&n-S.sess.last>GAP)endSess();if(!S.sess){const r=rankOf(S.xp).i;S.sess={start:n,last:n,active:0,notes:0,xp:0,miss:{},missN:0,played:[],badges:[],unlocks:[],rank0:r,rank1:r,streak:streak(S)}}return S.sess}
+function touch(){const s=sess(),n=Date.now(),g=n-s.last;if(g<9e4)s.active+=g;s.last=n;return s}
+function endSess(){const s=S.sess;S.sess=null;if(s&&(s.notes||s.played.length))S.sessions=[s,...(S.sessions||[])].slice(0,30)}
+function liveSess(){if(S.sess&&Date.now()-S.sess.last>GAP){endSess();save()}const s=S.sess;return s&&(s.notes||s.played.length)?s:null}
+function missKey(st){if(cur.type==='lesson')return st.pcs.length>1?'chord '+st.pcs.map(p=>NAMES[p]).join(' '):'note '+NAMES[st.pcs[0]];
+  if(st.m!=null&&!cur.got.has(st.m%12))return 'note '+nm(st.m);
+  if(st.c){const ch=chordOf(st.c);return st.root&&ch?'note '+nameFor(ch.r):'chord '+st.c}return 'note '+nm(st.m)}
+function noteMiss(k){const s=touch();s.miss[k]=(s.miss[k]||0)+1;s.missN++}
+function played(o){const s=touch();s.played.push(o);if(s.played.length>40)s.played.shift()}
+const NOTE_TIP={C:'the white key just left of the two black keys',D:'the white key in the middle of the two black keys',E:'the white key just right of the two black keys',F:'the white key just left of the three black keys',G:'the white key between the 1st and 2nd of the three black keys',A:'the white key between the 2nd and 3rd of the three black keys',B:'the white key just right of the three black keys'};
+const tipFor=n=>NOTE_TIP[n]||`the black key just right of ${n[0]}`;
+const mins=s=>Math.max(1,Math.round(s.active/6e4));
+function report(s){const good=[],work=[],p=s.played,songs=p.filter(x=>!x.lesson);const acc=s.notes+s.missN?Math.round(100*s.notes/(s.notes+s.missN)):0;
+  [...new Set(p.filter(x=>x.stars===3).map(x=>x.t))].slice(0,2).forEach(t=>good.push(`Got 3 stars on ${t}`));
+  if(s.notes>=GOAL)good.push(`Played ${s.notes} correct notes and hit the daily goal`);
+  if(acc>=90&&s.notes>=20)good.push(`Super accurate: ${acc}% of the keys were right`);
+  if(songs.some(x=>x.L===4))good.push('Read a chord chart, just like a band player');else if(songs.some(x=>x.L>=2))good.push('Played with both hands');
+  const ls=p.filter(x=>x.lesson);if(ls[0])good.push(`Finished the lesson "${ls[0].t}"`);
+  if((s.rank1||0)>s.rank0)good.push(`Levelled up to ${RANKS[s.rank1][1]}!`);
+  s.badges.slice(0,2).forEach(b=>good.push(`Earned the "${b}" badge`));
+  if(s.streak>=2)good.push(`Kept a ${s.streak}-day practice streak going`);
+  if(!good.length)good.push('Sat down and practised. That is how every pianist gets better!');
+  for(const [k,n] of Object.entries(s.miss).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=2).slice(0,2)){const i=k.indexOf(' '),kind=k.slice(0,i),v=k.slice(i+1);
+    if(kind==='note')work.push(`Finding ${v}: it's ${tipFor(v)}`);
+    else if(v.includes(' '))work.push(`The chord ${v}: put fingers 1, 3 and 5 down together`);
+    else{const ch=chordOf(v);work.push(`The ${v} chord${ch?' ('+ch.pcs.map(nameFor).join(' ')+')':''}: practise moving to it slowly`)}}
+  const low=songs.find(x=>x.stars===1);if(low)work.push(`Play ${low.t} again with the speed turned down`);
+  if(acc&&acc<75&&s.notes>=20)work.push('Turn the speed down and aim for zero oops');
+  const up=songs.find(x=>x.stars>=2&&!x.custom&&x.L<4&&unlocked(x.L+1));if(up)work.push(`Try ${up.t} at level ${up.L+1}`);
+  const nl=LESSONS.find(l=>!S.lessons[l.id]);if(nl)work.push(`Next lesson: "${nl.t}"`);
+  if(!work.length)work.push('Pick a brand-new song to learn next time');
+  return {good:good.slice(0,4),work:work.slice(0,3),acc,stars:p.reduce((a,x)=>a+x.stars,0)}}
+function rr(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath()}
+function wrap(x,t,X,Y,maxW,lh){let line='';for(const w of t.split(' ')){const test=line?line+' '+w:w;if(x.measureText(test).width>maxW&&line){x.fillText(line,X,Y);Y+=lh;line=w}else line=test}if(line){x.fillText(line,X,Y);Y+=lh}return Y}
+function fit(x,t,maxW,size,fam){let z=size;do{x.font=`800 ${z}px ${fam}`;z-=4}while(x.measureText(t).width>maxW&&z>24)}
+const svgImg=svg=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+async function poster(s,withPet=true){const R=report(s),W=1240,H=1754,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+  try{await Promise.race([Promise.all(['800 60px "Baloo 2"','800 30px Nunito','700 30px Nunito'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
+  const B='"Baloo 2",Nunito,sans-serif',N='Nunito,system-ui,sans-serif',INK='#2a1d0c',SOFT='#6e5b3a';
+  x.fillStyle='#fff8e1';x.fillRect(0,0,W,H);x.fillStyle='#ffcc2e';x.fillRect(0,0,W,430);
+  const dc=['#ff5a6e','#2f7bff','#18b864','#ffffff'];x.globalAlpha=.35;for(let i=0;i<22;i++){x.fillStyle=dc[i%4];x.beginPath();x.arc(600+(i*173)%220,20+(i*89)%390,5+(i%3)*3,0,7);x.fill()}x.globalAlpha=1;
+  x.fillStyle=INK;x.font=`800 40px ${N}`;x.fillText('MY PRACTICE POSTER',70,100);
+  fit(x,S.name,720,104,B);x.fillText(S.name,70,210);
+  const d=new Date(s.start);x.font=`700 36px ${N}`;x.fillText(d.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'}),70,280);
+  x.fillText(`${mins(s)} minute${mins(s)===1?'':'s'} of practice`,70,330);x.fillText(`Rank: ${RANKS[s.rank1??s.rank0][1]}`,70,380);
+  if(withPet&&S.pet){const img=await svgImg(penguinSVG({stage:S.pet.stage||0,wear:S.pet.wear,bg:true,size:330}));if(img){x.save();rr(x,840,40,330,360,30);x.clip();x.drawImage(img,840,40,330,360);x.restore();x.lineWidth=8;x.strokeStyle='#fff';rr(x,840,40,330,360,30);x.stroke()}}
+  const tiles=[[mins(s),'minutes','#ff5a6e'],[s.notes,'correct notes','#2f7bff'],[s.xp,'XP earned','#18b864'],[R.stars,'stars won','#e09400']];const tw=(W-140-90)/4;
+  tiles.forEach(([v,l,c],i)=>{const X=70+i*(tw+30);x.fillStyle=c;rr(x,X,470,tw,180,28);x.fill();x.fillStyle='#fff';x.textAlign='center';x.font=`800 84px ${B}`;x.fillText(String(v),X+tw/2,575);x.font=`800 28px ${N}`;x.fillText(l,X+tw/2,625);x.textAlign='left'});
+  x.fillStyle=INK;x.font=`800 50px ${B}`;x.fillText('What I played',70,740);
+  const g=[];for(const p of s.played){const k=p.t+'|'+(p.lv||'');let o=g.find(z=>z.k===k);if(!o)g.push(o={k,t:(p.lesson?'Lesson: ':'')+p.t,lv:p.lv||'',stars:0,n:0,acc:0});o.stars=Math.max(o.stars,p.stars);o.acc=Math.max(o.acc,p.acc||0);o.n++}
+  let y=770;if(!g.length){x.font=`700 32px ${N}`;x.fillStyle=SOFT;x.fillText(`Free play: ${s.notes} notes on the keys`,70,y+40);y+=70}
+  for(const o of g.slice(0,4)){x.fillStyle='#fff';rr(x,70,y,W-140,64,18);x.fill();x.strokeStyle='#efdfae';x.lineWidth=3;x.stroke();
+    x.fillStyle=INK;x.font=`800 30px ${N}`;let t=o.t+(o.n>1?` ×${o.n}`:'');while(x.measureText(t).width>560&&t.length>4)t=t.slice(0,-2);x.fillText(t,92,y+43);
+    x.fillStyle=SOFT;x.font=`700 24px ${N}`;x.fillText(o.lv.slice(0,34),680,y+42);
+    x.fillStyle='#e09400';x.font=`800 36px ${N}`;x.textAlign='right';x.fillText('★'.repeat(o.stars)+'☆'.repeat(3-o.stars),W-92,y+45);x.textAlign='left';y+=78}
+  if(g.length>4){x.fillStyle=SOFT;x.font=`700 26px ${N}`;x.fillText(`and ${g.length-4} more`,92,y+20);y+=40}
+  const top=Math.max(y+30,1000),cw=(W-140-40)/2;
+  [[R.good,'Super work!','#18b864',70],[R.work,'Next time, try…','#ff5a6e',70+cw+40]].forEach(([list,head,c,X])=>{x.fillStyle='#fff';rr(x,X,top,cw,1560-top,28);x.fill();x.strokeStyle=c;x.lineWidth=5;x.stroke();
+    x.fillStyle=c;rr(x,X+24,top+24,cw-48,64,20);x.fill();x.fillStyle='#fff';x.font=`800 38px ${B}`;x.fillText(head,X+46,top+70);
+    let yy=top+140;x.font=`700 29px ${N}`;for(const item of list){if(yy>1520)break;x.fillStyle=c;x.beginPath();x.arc(X+44,yy-10,9,0,7);x.fill();x.fillStyle=INK;yy=wrap(x,item,X+66,yy,cw-96,38)+18}});
+  const extra=[...s.badges.map(b=>b+' badge'),...s.unlocks];x.fillStyle=INK;x.font=`800 28px ${N}`;
+  if(extra.length){let t='New today: '+extra.join(', ');while(x.measureText(t).width>W-140&&t.length>12)t=t.slice(0,-4)+'…';x.fillText(t,70,1610)}
+  x.font=`700 28px ${N}`;x.fillStyle=SOFT;x.fillText(`Streak: ${s.streak||0} day${s.streak===1?'':'s'}   ·   Piano Quest`,70,1680);
+  x.textAlign='right';x.fillText('Signed: ____________________',W-70,1680);x.textAlign='left';
+  try{return cv.toDataURL('image/png')}catch(e){return withPet?poster(s,false):''}}
+let repS=null,repURL='',dl=null;
+(async()=>{try{if(window.claude?.use)dl=await window.claude.use('downloads')}catch(e){dl=null}})();
+async function openReport(s){if(!s){toast('Play a few notes first, then make your poster!');return}repS=s;const live=s===S.sess;
+  $('#repEnd').hidden=!live;$('#repImg').removeAttribute('src');$('#repMsg').textContent='Drawing your poster…';$('#report').classList.add('on');$('#repClose').focus();
+  const R=report(s);repURL=await poster(s);if(repS!==s)return;$('#repImg').src=repURL;
+  $('#repImg').alt=`Practice poster. Super work: ${R.good.join('; ')}. Next time: ${R.work.join('; ')}.`;
+  const touchDev='ontouchend' in document;
+  $('#repMsg').textContent=window.claude?(dl?'Tap Save picture to keep it. To print, open the Piano Quest web address.':'Right-click or touch and hold the poster to save it, or open the Piano Quest web address to print.'):touchDev?'Touch and hold the poster to save it to Photos or share it to a printer.':'Print it, or save it as a picture.';
+  $('#repPrint').hidden=!!window.claude;$('#repSave').hidden=!!window.claude&&!dl}
+function closeReport(){$('#report').classList.remove('on');document.body.classList.remove('printing');repS=null}
+function weekSum(){const all=[...(liveSess()?[S.sess]:[]),...(S.sessions||[])];const wk=all.filter(s=>Date.now()-s.start<7*864e5);const days=new Set(wk.map(s=>dkey(new Date(s.start)))).size;
+  return wk.length?`Last 7 days: ${wk.reduce((a,s)=>a+mins(s),0)} minutes over ${days} day${days===1?'':'s'}, ${wk.reduce((a,s)=>a+s.notes,0)} correct notes.`:'No practice in the last 7 days yet.'}
+let histList=[];
+function renderHistory(){histList=[...(liveSess()?[S.sess]:[]),...(S.sessions||[])].slice(0,12);$('#weekSum').textContent=weekSum();
+  $('#history').innerHTML=histList.length?`<div class="histwrap"><table class="hist"><thead><tr><th>Day</th><th>Minutes</th><th>Notes</th><th>Played</th><th></th></tr></thead><tbody>${histList.map((s,i)=>`<tr><td>${esc(new Date(s.start).toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'}))}${s===S.sess?' (now)':''}</td><td>${mins(s)}</td><td>${s.notes}</td><td>${esc([...new Set(s.played.map(p=>p.t))].slice(0,3).join(', ')||'Free play')}</td><td><button data-rep="${i}">Poster</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="small">No practice saved yet. Each time she plays, a session is recorded here.</p>'}
+
+/* ---------- PDF chord charts ---------- */
+const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+let pdfLib=null;
+const loadJS=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('script'));document.head.append(s)});
+async function getPdf(){if(pdfLib)return pdfLib;if(!window.pdfjsLib)await loadJS(PDFJS+'pdf.min.js');if(!window.pdfjsWorker)await loadJS(PDFJS+'pdf.worker.min.js');const L=window.pdfjsLib;if(!L)throw new Error('nolib');L.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.js';return pdfLib=L}
+function mergeXY(c,l){let out=l.t;const xs=l.xs,ins=[];const end=xs.length?xs[xs.length-1]+l.h*.6:0;const re=/\S+/g;let m;
+  while((m=re.exec(c.t))){const tok=m[0].replace(/[()|]/g,'');if(!chordOf(tok))continue;const X=c.xs[m.index];let i;
+    if(X>end+2)i=out.length;else{i=0;for(let k=0;k<xs.length;k++)if(xs[k]<=X+1.5)i=k;while(i<out.length&&out[i]===' ')i++}ins.push([i,tok])}
+  for(let k=ins.length-1;k>=0;k--){const [i,ch]=ins[k];out=i>=out.length?out+' ['+ch+']':out.slice(0,i)+'['+ch+']'+out.slice(i)}return out.trim()}
+async function pdfToChart(file){const L=await getPdf();const doc=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;const out=[];let chars=0,title='';
+  for(let p=1;p<=Math.min(doc.numPages,15);p++){const pg=await doc.getPage(p);const tc=await pg.getTextContent();
+    const its=tc.items.filter(i=>i.str&&i.str.trim()&&i.transform).map(i=>({s:i.str,x:i.transform[4],y:i.transform[5],w:i.width||0,h:Math.abs(i.transform[3])||Math.abs(i.transform[0])||10}));
+    its.sort((a,b)=>b.y-a.y||a.x-b.x);const lines=[];
+    for(const it of its){const l=lines[lines.length-1];if(l&&Math.abs(l.y-it.y)<=Math.max(l.h,it.h)*.4){l.items.push(it);l.h=Math.max(l.h,it.h)}else lines.push({y:it.y,h:it.h,items:[it]})}
+    for(const l of lines){l.items.sort((a,b)=>a.x-b.x);let t='',end=-1e9;const xs=[];
+      for(const it of l.items){const n=it.s.length,cw=n?it.w/n:0;if(t&&it.x-end>l.h*.18&&!/\s$/.test(t)&&!/^\s/.test(it.s)){t+=' ';xs.push((end+it.x)/2)}
+        for(let k=0;k<n;k++){t+=it.s[k];xs.push(it.x+cw*k)}end=Math.max(end,it.x+it.w)}
+      l.t=t.replace(/\s+$/,'');l.xs=xs.slice(0,l.t.length);chars+=l.t.trim().length}
+    for(let i=0;i<lines.length;i++){const l=lines[i],n=lines[i+1],prev=lines[i-1];const T=l.t.trim();if(!T)continue;
+      if(prev&&out.length&&out[out.length-1]!==''&&prev.y-l.y>Math.max(prev.h,l.h)*2.1)out.push('');
+      if(p===1&&!title&&!out.length&&T.length<70&&!isChordLine(l.t)&&!SECT.test(T)&&!/[\[\]{}]/.test(T)&&!/^(capo|key|tempo|time|ccli)/i.test(T)){title=T.replace(/\s+[-–]\s+.*$/,'').trim();continue}
+      if(isChordLine(l.t)){if(n&&n.t.trim()&&!isChordLine(n.t)&&l.y-n.y<Math.max(l.h,n.h)*2.2&&!SECT.test(n.t.trim())&&!/^\[[^\]]+\]$/.test(n.t.trim())){out.push(mergeXY(l,n));i++;continue}
+        out.push(T.split(/\s+/).map(x=>x.replace(/[()|]/g,'')).filter(x=>chordOf(x)).map(x=>'['+x+']').join(' '));continue}
+      out.push(T)}
+    out.push('')}
+  return {text:out.join('\n').replace(/\n{3,}/g,'\n\n').trim(),title,chars}}
+async function readPdf(f){$('#aErr').textContent='';$('#aBusy').textContent='Reading the PDF…';
+  try{const r=await pdfToChart(f);
+    if(r.chars<15){$('#aErr').textContent='This PDF is a photo or scan of the page, so there are no words in it to read. Download the PDF straight from the website instead (not a scan), or copy the chart\'s text and paste it above.';return}
+    $('#aText').value=r.text;if(!$('#aTitle').value)$('#aTitle').value=(r.title||f.name.replace(/\.pdf$/i,'').replace(/[_-]+/g,' ')).slice(0,80);readChart()}
+  catch(e){$('#aErr').textContent=/script|nolib/.test(e&&e.message)?'The PDF reader could not load. Check the internet connection and try again, or copy the text out of the PDF and paste it above.':'That PDF could not be read. If it has a password, open it, copy the text and paste it above.'}
+  finally{$('#aBusy').textContent=''}}
+async function chartFile(f){$('#aErr').textContent='';
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){if(f.size>15e6){$('#aErr').textContent='That PDF is too big to be a chord chart.';return}await readPdf(f);return}
+  if(/^(audio|video|image)\//.test(f.type)){$('#aErr').textContent=f.type.startsWith('audio')?'That is a recording. Use "From a recording" instead.':'Pictures of charts can\'t be read yet. Use a PDF or the chart\'s text.';return}
+  if(f.size>500000){$('#aErr').textContent='That file is too big to be a chord chart.';return}
+  $('#aText').value=await f.text();if(!$('#aTitle').value)$('#aTitle').value=f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ').slice(0,80);readChart()}
+const tabTo=n=>document.querySelector(`[data-it="${n}"]`).click();
+{const box=$('#import');
+  ['dragenter','dragover'].forEach(t=>box.addEventListener(t,e=>{e.preventDefault();box.classList.add('over')}));
+  box.addEventListener('dragleave',e=>{if(!box.contains(e.relatedTarget))box.classList.remove('over')});
+  box.addEventListener('drop',e=>{e.preventDefault();box.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files[0];
+    if(f){if(/^audio\//.test(f.type)||/\.(mp3|m4a|wav|ogg|aac)$/i.test(f.name)){tabTo('rec');recFile(f)}else{tabTo('chart');chartFile(f)}return}
+    const t=e.dataTransfer&&e.dataTransfer.getData('text/plain');if(t){tabTo('chart');$('#aText').value=t;readChart()}})}
+
+/* ---------- penguin, poster and history controls ---------- */
+$('#wardrobe').addEventListener('click',e=>{const b=e.target.closest('[data-item]');if(!b)return;const it=ITEMS.find(i=>i.id===b.dataset.item);if(!it)return;
+  if(!it.ok(S)){toast(`Locked. To unlock the ${it.n}: ${it.need}.`);return}const w=S.pet.wear;
+  if(it.slot==='bg')w.bg=it.id;else if(w[it.slot]===it.id)delete w[it.slot];else{w[it.slot]=it.id;if(!S.pet.stage&&it.slot!=='hat')toast(`${S.pet.name} can wear this after hatching!`)}
+  save();renderPet();renderBuddy()});
+$('#petName').addEventListener('input',e=>{S.pet.name=e.target.value.trim().slice(0,16)||'Pip';save();renderPet();renderBuddy()});
+$('#bReport').onclick=()=>openReport(liveSess()||(S.sessions||[])[0]);
+$('#mPoster').onclick=()=>{closeModal();openReport(liveSess())};
+$('#repClose').onclick=closeReport;
+$('#report').addEventListener('click',e=>{if(e.target.id==='report')closeReport()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#report').classList.contains('on'))closeReport()});
+$('#repPrint').onclick=()=>{document.body.classList.add('printing');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('printing'));
+$('#repSave').onclick=async()=>{if(!repURL)return;const fn=`practice-${dkey(new Date(repS?repS.start:Date.now()))}.png`;
+  if(window.claude){if(!dl)return;const bin=atob(repURL.split(',')[1]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    try{await dl.save({filename:fn,data:u});toast('Poster saved!')}catch(e){toast(e&&e.code==='declined'?'Poster not saved.':'The poster could not be saved here. Touch and hold it instead.')}return}
+  const a=document.createElement('a');a.href=repURL;a.download=fn;document.body.append(a);a.click();a.remove()};
+$('#repEnd').onclick=()=>{endSess();save();closeReport();renderHistory();toast('Practice saved! A new one starts next time she plays. Find it in For parents → Recent practice.')};
+$('#history').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b)openReport(histList[+b.dataset.rep])});
 
 /* ---------- start ---------- */
-function start(hot){if(hot&&hot.xp!=null)S=Object.assign(blank(),hot);hadBadges=new Set(BADGES.filter(b=>b[2](S)).map(b=>b[0]));lastRank=rankOf(S.xp).i;
+function start(hot){if(hot&&hot.xp!=null)S=Object.assign(blank(),hot);petInit();hadBadges=new Set(BADGES.filter(b=>b[2](S)).map(b=>b[0]));lastRank=rankOf(S.xp).i;
   renderAll();const l=S.last||{};const ok=l.type==='lesson'?LESSONS.some(x=>x.id===l.id):!!songById(l.id);ok?load(l.type,l.id,l.L):load('song','brighter',1);go(location.hash.slice(1)||'play')}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
