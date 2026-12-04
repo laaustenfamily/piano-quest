@@ -720,10 +720,19 @@ $('#optUnlock').onchange=e=>{S.unlockAll=e.target.checked;save();renderAll()};
 $('#bReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.confirm){b.dataset.confirm=1;b.textContent='Tap again to erase everything';$('#resetMsg').textContent='This cannot be undone.';return}
   for(const c of S.custom)blobDel(c.id);S=blank();hadBadges=new Set();lastRank=0;delete b.dataset.confirm;b.textContent='Reset all progress';$('#resetMsg').textContent='Progress reset.';save();flush();renderAll();load('song','brighter',1);go('parents')};
 
-$('#bMidi').onclick=async()=>{ac();try{if(!navigator.requestMIDIAccess)throw 0;const acc=await navigator.requestMIDIAccess();let n=0;
-  const hook=()=>{n=0;for(const inp of acc.inputs.values()){n++;inp.onmidimessage=ev=>{const [s,note,v]=ev.data;if((s&0xf0)===0x90&&v>0){keyEl[note]?.classList.add('on');setTimeout(()=>keyEl[note]?.classList.remove('on'),200);input(note,false)}}}};
-  hook();acc.onstatechange=hook;toast(n?`Connected to ${n} keyboard${n>1?'s':''}. Play away!`:'No keyboard found. Plug it in by USB, then press the button again.')}
-  catch(e){toast(window.claude?'Claude\'s app viewer may block USB pianos. Piano Quest\'s own web address in Chrome or Edge on a computer can use them (see For parents).':(navigator.requestMIDIAccess?'No USB piano could be connected. Check the cable, then try again.':'Safari and Chrome on iPad can\'t connect to USB pianos (Apple doesn\'t allow it). Use "Listen with microphone", or open this page in the free App Store app "Web MIDI Browser", which can.'))}};
+let midiAcc=null;const hooked=new WeakSet();
+function midiNote(ev){const d=ev&&ev.data;if(!d||d.length<3)return;const s=d[0],note=d[1],v=d[2];if((s&0xf0)===0x90&&v>0){$('#heard').textContent='Heard: '+nm(note)+' (USB)';keyEl[note]?.classList.add('on');setTimeout(()=>keyEl[note]?.classList.remove('on'),200);input(note,false)}}
+function midiList(kind){const out=[],m=midiAcc&&midiAcc[kind];if(!m)return out;try{if(typeof m.forEach==='function')m.forEach(x=>out.push(x));else if(typeof m.values==='function'){for(const x of m.values())out.push(x)}else for(const k in m)if(m[k]&&typeof m[k]==='object')out.push(m[k])}catch(e){}return [...new Set(out)]}
+function midiHook(){const ins=midiList('inputs');for(const x of ins){if(hooked.has(x))continue;hooked.add(x);try{x.onmidimessage=midiNote}catch(e){}if(x.onmidimessage!==midiNote&&x.addEventListener)x.addEventListener('midimessage',midiNote)}return ins}
+$('#bMidi').onclick=async()=>{ac();
+  if(!navigator.requestMIDIAccess){toast(window.claude?'Claude\'s app viewer may block USB pianos. Open laaustenfamily.github.io/piano-quest in Chrome or Edge on a computer, or in the Web MIDI Browser app on iPad (see For parents).':'Safari and Chrome on iPad can\'t connect to USB pianos (Apple doesn\'t allow it). Use "Listen with microphone", or open this page in the free App Store app "Web MIDI Browser", which can.');return}
+  try{if(!midiAcc)midiAcc=await navigator.requestMIDIAccess({sysex:false})}catch(e){toast('USB piano access was refused'+(e&&e.name?' ('+e.name+')':'')+'. '+(window.claude?'Claude\'s app viewer blocks it: open laaustenfamily.github.io/piano-quest instead.':'Allow MIDI access for this page, then try again.'));return}
+  try{midiAcc.onstatechange=()=>midiHook()}catch(e){}
+  toast('Looking for your keyboard…');$('#bMidi').disabled=true;let tries=0;
+  const look=()=>{const ins=midiHook();if(ins.length){const names=ins.map(x=>x.name||'keyboard').join(', ');toast(`Connected to ${names}. Play a key!`);$('#heard').textContent='USB: '+names;$('#bMidi').disabled=false;return}
+    if(++tries<20){setTimeout(look,500);return}$('#bMidi').disabled=false;
+    toast(`No keyboard found (the browser lists ${midiList('outputs').length} output${midiList('outputs').length===1?'':'s'} and 0 inputs). Close the app fully, turn the piano on first, then reopen the page and tap the button again.`)};
+  look()};
 
 let micOn=false;
 $('#bMic').onclick=async()=>{const a=ac();if(!a)return;if(micOn){micOn=false;$('#bMic').textContent='Listen with microphone';$('#heard').textContent='';return}
