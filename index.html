@@ -176,6 +176,7 @@ main{padding:20px 0 48px}
 .item.lock svg{filter:grayscale(1) opacity(.35)}
 .item small{font-weight:700;color:var(--soft);font-size:12px}
 .modal .pic svg{width:170px;height:auto;border-radius:18px;display:block;margin:6px auto 0}
+.linkrow{display:flex;gap:8px;max-width:620px;margin:0 0 12px}.linkrow input{flex:1;min-width:0;padding:10px 12px;border-radius:12px;border:2px solid var(--line);font:inherit}#pasteErr{margin:-6px 0 10px;color:#c0264d}
 .imp.over{outline:4px dashed var(--blue);outline-offset:4px}
 .modal .box.rep{max-width:640px;max-height:96vh;overflow:auto}
 .rep h2{font-size:34px}
@@ -356,6 +357,8 @@ button:active{box-shadow:none}
     <h3 class="sect">Christmas carols</h3>
     <div class="grid" id="xmasGrid"></div>
     <h3 class="sect" id="mineHead">Her songs</h3>
+    <div class="linkrow"><input id="pasteIn" placeholder="Got a song link? Paste it here" autocomplete="off" aria-label="Song link"><button class="alt" id="pasteGo">Add song</button></div>
+    <div class="small" id="pasteErr" role="status"></div>
     <div class="grid" id="mineGrid"></div>
 
     <div class="imp" id="import">
@@ -870,7 +873,7 @@ function renderHUD(){const r=rankOf(S.xp);$('#pName').textContent=S.name;$('#pRa
 function songCard(s,custom,del=custom){const o=S.songs[s.id]||{};const lvls=custom?[2,4]:s.noch?[1]:[1,2,3,4];
   return `<div class="card"><h3>${esc(s.t)}</h3><div class="small">${esc(s.who||'')}${!custom&&s.key?' · Key of '+esc(s.key):''}${s.stars?' · '+'●'.repeat(s.stars)+'○'.repeat(3-s.stars)+' difficulty':''}</div>
   ${lvls.map(n=>`<div class="lvrow"><span>${n}. ${custom?CLV[n].t:LV[n-1].t}</span><span class="stars">${'★'.repeat(o[n]||0)}${'☆'.repeat(3-(o[n]||0))}</span></div>`).join('')}
-  <div class="act"><button class="go" data-song="${esc(s.id)}">Play</button>${del?`<button data-del="${esc(s.id)}">Remove</button>`:''}</div></div>`}
+  <div class="act"><button class="go" data-song="${esc(s.id)}">Play</button>${del&&canSend(s.id)?`<button data-send="${esc(s.id)}">Send</button>`:''}${del?`<button data-del="${esc(s.id)}">Remove</button>`:''}</div></div>`}
 function renderSongs(){$('#songGrid').innerHTML=SONGS.filter(s=>!s.group).map(s=>songCard(s,false)).join('');$('#xmasGrid').innerHTML=SONGS.filter(s=>s.group==='xmas').map(s=>songCard(s,false)).join('');
   $('#mineGrid').innerHTML=S.custom.length?S.custom.map(c=>c.kind==='lead'?songCard({id:c.id,t:c.t,who:'Sheet music · melody, chords and words',key:c.key,noch:!c.ev.some(e=>e[3])},false,true):songCard({id:c.id,t:c.t,who:c.kind==='audio'?'Recording · play along':'Chord chart'},true)).join(''):'<p class="small">No songs yet. Add one from a chord chart, sheet music or a recording below.</p>'}
 function renderBadges(){S.certs=S.certs||{};$('#certSum').textContent=`· ${Object.keys(S.certs).length} of ${CERTS.length} earned`;
@@ -881,7 +884,7 @@ const VIEWS=['play','quests','lessons','songs','pet','badges','parents'];
 function go(v){if(!VIEWS.includes(v))v='play';if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
   VIEWS.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);$(`nav a[data-v="${x}"]`).classList.toggle('on',x===v)});
   if(v==='lessons')renderLessons();if(v==='songs')renderSongs();if(v==='badges')renderBadges();if(v==='pet'){renderPet();flushLater()}if(v==='parents')renderHistory();if(v==='quests')renderQuests();if(v!=='play')stopAll()}
-window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{if(!location.hash.startsWith('#add='))go(location.hash.slice(1))});
 
 /* ---------- listen (synth) ---------- */
 let listenT=[];
@@ -911,7 +914,8 @@ $('#kUp').onclick=()=>setShift((cur.song.shift||0)+1);$('#kDown').onclick=()=>se
 $('#kEasy').onclick=()=>setShift(easyShift(chordList(cur.song.ev,0),0));$('#kOrig').onclick=()=>setShift(cur.song.capo||0);
 function pickLevel(id){const s=songById(id);if(!s)return 1;const o=S.songs[id]||{};if(s.custom)return o[2]&&(unlocked(4)||unlocked(3))?4:2;
   return [4,3,2,1].find(n=>unlocked(n)&&!o[n]&&(n===1||o[n-1]))||[4,3,2,1].find(n=>unlocked(n)&&o[n])||1}
-function cardClick(e){const p=e.target.closest('[data-song]'),d=e.target.closest('[data-del]');
+function cardClick(e){const p=e.target.closest('[data-song]'),d=e.target.closest('[data-del]'),sn=e.target.closest('[data-send]');
+  if(sn)sendSong(sn.dataset.send);
   if(p)load('song',p.dataset.song,pickLevel(p.dataset.song));
   if(d){if(d.dataset.confirm){S.custom=S.custom.filter(c=>c.id!==d.dataset.del);delete S.songs[d.dataset.del];blobDel(d.dataset.del);save();renderSongs()}else{d.dataset.confirm=1;d.textContent='Tap again to remove'}}}
 $('#songGrid').addEventListener('click',cardClick);$('#mineGrid').addEventListener('click',cardClick);$('#xmasGrid').addEventListener('click',cardClick);
@@ -1598,9 +1602,48 @@ function migrate3(){if((S.v||0)>=3)return;const p=S.pet,had=S.xp>0;S.certs=S.cer
   if(p&&Array.isArray(p.seen))p.seen=ITEMS.filter(i=>i.ok(S)).map(i=>i.id);
   for(const c of CERTS)if(c.ok(S)&&!S.certs[c.id]){S.certs[c.id]=today();n++}
   S.v=3;save();if(had)setTimeout(()=>toast(`New look! ${p?p.name:'Pip'} got a makeover, lessons now go up to Stage 6, and there's a Scale Sprint game.${n?` You've already earned ${n} certificate${n===1?'':'s'}: print ${n===1?'it':'them'} from Awards.`:''}`),1200)}
+
+/* ---------- song links ---------- */
+const SHARE_BASE='https://laaustenfamily.github.io/piano-quest/';
+const canSend=id=>{const c=S.custom.find(c=>c.id===id);return !!c&&(c.kind==='lead'||c.kind==='chart')};
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function pipeBytes(u8,ts){const r=new Blob([u8]).stream().pipeThrough(ts);return new Uint8Array(await new Response(r).arrayBuffer())}
+async function songCode(c){const o={v:1,t:c.t,kind:c.kind};if(c.kind==='lead')Object.assign(o,{ev:c.ev,key:c.key,bpm:c.bpm,meter:c.meter});else Object.assign(o,{text:c.text,capo:c.capo,shift:c.shift});if(c.link)o.link=c.link;
+  const raw=new TextEncoder().encode(JSON.stringify(o));
+  if(typeof CompressionStream==='function'){try{return 'z.'+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
+  return 'j.'+b64u(raw)}
+async function songFromCode(code){code=(code||'').trim();const m=code.match(/#add=([zj])\.([A-Za-z0-9_-]+)/)||code.match(/^([zj])\.([A-Za-z0-9_-]+)$/);if(!m)throw 'That doesn’t look like a Piano Quest song link.';
+  let u8;try{u8=unb64u(m[2])}catch(e){throw 'That link is incomplete. Try copying it again.'}
+  if(m[1]==='z'){if(typeof DecompressionStream!=='function')throw 'This browser is too old to open song links.';try{u8=await pipeBytes(u8,new DecompressionStream('deflate-raw'))}catch(e){throw 'That link is incomplete. Try copying it again.'}}
+  let o;try{o=JSON.parse(new TextDecoder().decode(u8))}catch(e){throw 'That link is incomplete. Try copying it again.'}
+  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d;
+  const t=str(o&&o.t,80).trim();if(!t)throw 'That song link has no title.';
+  const c={t,kind:o.kind,link:cleanLink(o.link)};
+  if(o.kind==='lead'){if(!Array.isArray(o.ev)||!o.ev.length)throw 'That song link has no notes.';
+    c.ev=o.ev.slice(0,4000).filter(e=>Array.isArray(e)&&Number.isFinite(+e[0])&&Number.isFinite(+e[1])).map(e=>[Math.round(num(e[0],LOW,HIGH,60)),num(e[1],0.125,16,1),str(e[2],40),str(e[3],16),e[4]?1:0]);
+    if(!c.ev.length)throw 'That song link has no notes.';c.key=str(o.key,8);c.bpm=Math.round(num(o.bpm,30,240,80));c.meter=typeof o.meter==='number'?num(o.meter,1,12,4):str(o.meter,8)||4}
+  else if(o.kind==='chart'){c.text=str(o.text,20000);if(!c.text.trim())throw 'That song link is empty.';c.capo=Math.round(num(o.capo,0,11,0));c.shift=Math.round(num(o.shift,-11,11,0))}
+  else throw 'That song link is from a newer version. Reload the app and try again.';
+  return c}
+const sameSong=(a,b)=>a.kind===b.kind&&a.t===b.t&&JSON.stringify(a.ev||a.text)===JSON.stringify(b.ev||b.text);
+async function addFromCode(code){const c=await songFromCode(code);const have=S.custom.find(x=>sameSong(x,c));
+  if(have){toast(`“${c.t}” is already in Her songs.`);load('song',have.id,1);return have}
+  const id=newId();S.custom.push(Object.assign({id},c));save();checkBadges();renderSongs();toast(`Added “${c.t}” to Her songs!`);load('song',id,1);return c}
+async function sendSong(id){const c=S.custom.find(c=>c.id===id);if(!c)return;const url=SHARE_BASE+'#add='+await songCode(c);
+  if(navigator.share){try{await navigator.share({title:c.t,text:`Piano Quest song: ${c.t}`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it into a message to send it.')}catch(e){$('#pasteIn').value=url;$('#pasteIn').select();toast('Copy the link from the box above to send it.')}}
+async function linkFromHash(h=location.hash){if(!h.startsWith('#add='))return false;const code=h;history.replaceState(null,'','#play');go('play');
+  try{await addFromCode(code)}catch(e){toast(typeof e==='string'?e:'That song link didn’t work.')}return true}
+async function pasteGo(){const inp=$('#pasteIn');let v=inp.value.trim();$('#pasteErr').textContent='';
+  if(!v&&navigator.clipboard&&navigator.clipboard.readText){try{v=(await navigator.clipboard.readText()).trim()}catch(e){}}
+  if(!v){$('#pasteErr').textContent='Paste the song link into the box first.';inp.focus();return}
+  try{await addFromCode(v);inp.value=''}catch(e){$('#pasteErr').textContent=typeof e==='string'?e:'That song link didn’t work.'}}
+$('#pasteGo').onclick=pasteGo;$('#pasteIn').onkeydown=e=>{if(e.key==='Enter')pasteGo()};
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#add='))linkFromHash()});
 /* ---------- start ---------- */
 function start(hot){if(hot&&hot.xp!=null)S=Object.assign(blank(),hot);petInit();migrate3();hadBadges=new Set(BADGES.filter(b=>b[2](S)).map(b=>b[0]));lastRank=rankOf(S.xp).i;
-  const hv=location.hash.slice(1);renderAll();const l=S.last||{};const ok=l.type==='lesson'?LESSONS.some(x=>x.id===l.id):!!songById(l.id);ok?load(l.type,l.id,l.L):load('song','brighter',1);go(hv||'play')}
+  const hv=location.hash.slice(1),isAdd=hv.startsWith('add=');renderAll();const l=S.last||{};const ok=l.type==='lesson'?LESSONS.some(x=>x.id===l.id):!!songById(l.id);ok?load(l.type,l.id,l.L):load('song','brighter',1);if(isAdd)linkFromHash('#'+hv);else go(hv||'play')}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 
