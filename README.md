@@ -10,7 +10,7 @@ Live at **https://laaustenfamily.github.io/piano-quest/** (iPad: open in Safari,
 - Six lesson stages (foundations, scales and keys, chords, rhythm patterns, licks and fills in several styles, reading and band skills), each finished by a test without glowing keys.
 - Printable certificates, a kawaii penguin buddy with unlockable outfits, daily quests, weekly challenges and games (Note Hunt, Ear Detective, Scale Sprint).
 - Learn a melody from sheet music: upload a MusicXML (.musicxml/.mxl) lead sheet.
-- Send a song: the Send button on any chord-chart or sheet-music song makes a link. Tapping it (or pasting it into the box under Her songs) adds the song on another device. The song travels inside the link, after the #, so it is never stored on this site.
+- Send a song: the Send button on any chord-chart or sheet-music song makes a link, and Send all makes one song-pack link with every song. Tapping it (or pasting it into the box under Her songs) adds the song on another device. The song travels inside the link, after the #, so it is never stored on this site.
 - Add songs from a chord chart (paste from Ultimate Guitar, church chord sheets or ChordPro files), with capo handling and an "easiest piano key" option.
 - Play along with a recording you own: the chords are detected in the browser.
 - Listens through the microphone (one note at a time) or a USB piano (Chrome or Edge on a computer).

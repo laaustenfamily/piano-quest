@@ -357,7 +357,7 @@ button:active{box-shadow:none}
     <h3 class="sect">Christmas carols</h3>
     <div class="grid" id="xmasGrid"></div>
     <h3 class="sect" id="mineHead">Her songs</h3>
-    <div class="linkrow"><input id="pasteIn" placeholder="Got a song link? Paste it here" autocomplete="off" aria-label="Song link"><button class="alt" id="pasteGo">Add song</button></div>
+    <div class="linkrow"><input id="pasteIn" placeholder="Got a song link? Paste it here" autocomplete="off" aria-label="Song link"><button class="alt" id="pasteGo">Add songs</button><button class="alt" id="sendAll" hidden>Send all</button></div>
     <div class="small" id="pasteErr" role="status"></div>
     <div class="grid" id="mineGrid"></div>
 
@@ -875,7 +875,7 @@ function songCard(s,custom,del=custom){const o=S.songs[s.id]||{};const lvls=cust
   ${lvls.map(n=>`<div class="lvrow"><span>${n}. ${custom?CLV[n].t:LV[n-1].t}</span><span class="stars">${'★'.repeat(o[n]||0)}${'☆'.repeat(3-(o[n]||0))}</span></div>`).join('')}
   <div class="act"><button class="go" data-song="${esc(s.id)}">Play</button>${del&&canSend(s.id)?`<button data-send="${esc(s.id)}">Send</button>`:''}${del?`<button data-del="${esc(s.id)}">Remove</button>`:''}</div></div>`}
 function renderSongs(){$('#songGrid').innerHTML=SONGS.filter(s=>!s.group).map(s=>songCard(s,false)).join('');$('#xmasGrid').innerHTML=SONGS.filter(s=>s.group==='xmas').map(s=>songCard(s,false)).join('');
-  $('#mineGrid').innerHTML=S.custom.length?S.custom.map(c=>c.kind==='lead'?songCard({id:c.id,t:c.t,who:'Sheet music · melody, chords and words',key:c.key,noch:!c.ev.some(e=>e[3])},false,true):songCard({id:c.id,t:c.t,who:c.kind==='audio'?'Recording · play along':'Chord chart'},true)).join(''):'<p class="small">No songs yet. Add one from a chord chart, sheet music or a recording below.</p>'}
+  $('#sendAll').hidden=S.custom.filter(c=>c.kind==='lead'||c.kind==='chart').length<2;$('#mineGrid').innerHTML=S.custom.length?S.custom.map(c=>c.kind==='lead'?songCard({id:c.id,t:c.t,who:'Sheet music · melody, chords and words',key:c.key,noch:!c.ev.some(e=>e[3])},false,true):songCard({id:c.id,t:c.t,who:c.kind==='audio'?'Recording · play along':'Chord chart'},true)).join(''):'<p class="small">No songs yet. Add one from a chord chart, sheet music or a recording below.</p>'}
 function renderBadges(){S.certs=S.certs||{};$('#certSum').textContent=`· ${Object.keys(S.certs).length} of ${CERTS.length} earned`;
   $('#certGrid').innerHTML=CERTS.map(c=>{const d=S.certs[c.id];return `<div class="cert${d?'':' off'}">${certMini(c,!!d)}<div><b>${esc(c.t)}</b><span class="small">${d?'Earned '+esc(fmtDay(d)):esc(c.need)}</span></div>${d?`<button class="alt" data-cert="${c.id}">View &amp; print</button>`:''}</div>`}).join('');
   $('#badgeGrid').innerHTML=BADGES.map((b,i)=>`<div class="badge${b[2](S)?'':' off'}">${badgeSvg(i)}<b>${esc(b[0])}</b><span class="small">${esc(b[1])}</span></div>`).join('')}
@@ -1609,15 +1609,12 @@ const canSend=id=>{const c=S.custom.find(c=>c.id===id);return !!c&&(c.kind==='le
 const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
 const unb64u=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function pipeBytes(u8,ts){const r=new Blob([u8]).stream().pipeThrough(ts);return new Uint8Array(await new Response(r).arrayBuffer())}
-async function songCode(c){const o={v:1,t:c.t,kind:c.kind};if(c.kind==='lead')Object.assign(o,{ev:c.ev,key:c.key,bpm:c.bpm,meter:c.meter});else Object.assign(o,{text:c.text,capo:c.capo,shift:c.shift});if(c.link)o.link=c.link;
-  const raw=new TextEncoder().encode(JSON.stringify(o));
+function songObj(c){const o={t:c.t,kind:c.kind};if(c.kind==='lead')Object.assign(o,{ev:c.ev,key:c.key,bpm:c.bpm,meter:c.meter});else Object.assign(o,{text:c.text,capo:c.capo,shift:c.shift});if(c.link)o.link=c.link;return o}
+async function packCode(o){const raw=new TextEncoder().encode(JSON.stringify(o));
   if(typeof CompressionStream==='function'){try{return 'z.'+b64u(await pipeBytes(raw,new CompressionStream('deflate-raw')))}catch(e){}}
   return 'j.'+b64u(raw)}
-async function songFromCode(code){code=(code||'').trim();const m=code.match(/#add=([zj])\.([A-Za-z0-9_-]+)/)||code.match(/^([zj])\.([A-Za-z0-9_-]+)$/);if(!m)throw 'That doesn’t look like a Piano Quest song link.';
-  let u8;try{u8=unb64u(m[2])}catch(e){throw 'That link is incomplete. Try copying it again.'}
-  if(m[1]==='z'){if(typeof DecompressionStream!=='function')throw 'This browser is too old to open song links.';try{u8=await pipeBytes(u8,new DecompressionStream('deflate-raw'))}catch(e){throw 'That link is incomplete. Try copying it again.'}}
-  let o;try{o=JSON.parse(new TextDecoder().decode(u8))}catch(e){throw 'That link is incomplete. Try copying it again.'}
-  const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d;
+const songCode=c=>packCode(Object.assign({v:1},songObj(c)));
+function cleanSong(o){const str=(v,n)=>typeof v==='string'?v.slice(0,n):'',num=(v,a,b,d)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):d;
   const t=str(o&&o.t,80).trim();if(!t)throw 'That song link has no title.';
   const c={t,kind:o.kind,link:cleanLink(o.link)};
   if(o.kind==='lead'){if(!Array.isArray(o.ev)||!o.ev.length)throw 'That song link has no notes.';
@@ -1626,20 +1623,31 @@ async function songFromCode(code){code=(code||'').trim();const m=code.match(/#ad
   else if(o.kind==='chart'){c.text=str(o.text,20000);if(!c.text.trim())throw 'That song link is empty.';c.capo=Math.round(num(o.capo,0,11,0));c.shift=Math.round(num(o.shift,-11,11,0))}
   else throw 'That song link is from a newer version. Reload the app and try again.';
   return c}
+async function songsFromCode(code){code=(code||'').trim();const m=code.match(/#add=([zj])\.([A-Za-z0-9_-]+)/)||code.match(/^([zj])\.([A-Za-z0-9_-]+)$/);if(!m)throw 'That doesn’t look like a Piano Quest song link.';
+  let u8;try{u8=unb64u(m[2])}catch(e){throw 'That link is incomplete. Try copying it again.'}
+  if(m[1]==='z'){if(typeof DecompressionStream!=='function')throw 'This browser is too old to open song links.';try{u8=await pipeBytes(u8,new DecompressionStream('deflate-raw'))}catch(e){throw 'That link is incomplete. Try copying it again.'}}
+  let o;try{o=JSON.parse(new TextDecoder().decode(u8))}catch(e){throw 'That link is incomplete. Try copying it again.'}
+  if(o&&Array.isArray(o.pack)){const out=[];for(const x of o.pack.slice(0,60)){try{out.push(cleanSong(x))}catch(e){}}if(!out.length)throw 'That song pack has no songs in it.';return out}
+  return [cleanSong(o)]}
 const sameSong=(a,b)=>a.kind===b.kind&&a.t===b.t&&JSON.stringify(a.ev||a.text)===JSON.stringify(b.ev||b.text);
-async function addFromCode(code){const c=await songFromCode(code);const have=S.custom.find(x=>sameSong(x,c));
-  if(have){toast(`“${c.t}” is already in Her songs.`);load('song',have.id,1);return have}
-  const id=newId();S.custom.push(Object.assign({id},c));save();checkBadges();renderSongs();toast(`Added “${c.t}” to Her songs!`);load('song',id,1);return c}
-async function sendSong(id){const c=S.custom.find(c=>c.id===id);if(!c)return;const url=SHARE_BASE+'#add='+await songCode(c);
-  if(navigator.share){try{await navigator.share({title:c.t,text:`Piano Quest song: ${c.t}`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+async function addFromCode(code){const list=await songsFromCode(code);let added=0,first=null;
+  for(const c of list){const have=S.custom.find(x=>sameSong(x,c));if(have){first=first||have.id;continue}const id=newId();S.custom.push(Object.assign({id},c));added++;first=first||id}
+  if(added){save();checkBadges()}renderSongs();
+  if(list.length===1){toast(added?`Added “${list[0].t}” to Her songs!`:`“${list[0].t}” is already in Her songs.`);load('song',first,1)}
+  else{toast(added?`Added ${added} new song${added===1?'':'s'} to Her songs!${added<list.length?` (${list.length-added} ${list.length-added===1?'was':'were'} already there.)`:''}`:'All of those songs are already in Her songs.');go('songs');setTimeout(()=>$('#mineHead').scrollIntoView({behavior:'smooth'}),60)}
+  return list}
+async function shareUrl(url,title){if(navigator.share){try{await navigator.share({title,text:`Piano Quest: ${title}`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it into a message to send it.')}catch(e){$('#pasteIn').value=url;$('#pasteIn').select();toast('Copy the link from the box above to send it.')}}
+async function sendSong(id){const c=S.custom.find(c=>c.id===id);if(!c)return;shareUrl(SHARE_BASE+'#add='+await songCode(c),c.t)}
+async function sendAll(){const list=S.custom.filter(c=>c.kind==='lead'||c.kind==='chart');if(!list.length)return;
+  shareUrl(SHARE_BASE+'#add='+await packCode({v:1,pack:list.map(songObj)}),`${list.length} songs`)}
 async function linkFromHash(h=location.hash){if(!h.startsWith('#add='))return false;const code=h;history.replaceState(null,'','#play');go('play');
   try{await addFromCode(code)}catch(e){toast(typeof e==='string'?e:'That song link didn’t work.')}return true}
 async function pasteGo(){const inp=$('#pasteIn');let v=inp.value.trim();$('#pasteErr').textContent='';
   if(!v&&navigator.clipboard&&navigator.clipboard.readText){try{v=(await navigator.clipboard.readText()).trim()}catch(e){}}
   if(!v){$('#pasteErr').textContent='Paste the song link into the box first.';inp.focus();return}
   try{await addFromCode(v);inp.value=''}catch(e){$('#pasteErr').textContent=typeof e==='string'?e:'That song link didn’t work.'}}
-$('#pasteGo').onclick=pasteGo;$('#pasteIn').onkeydown=e=>{if(e.key==='Enter')pasteGo()};
+$('#pasteGo').onclick=pasteGo;$('#sendAll').onclick=sendAll;$('#pasteIn').onkeydown=e=>{if(e.key==='Enter')pasteGo()};
 window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#add='))linkFromHash()});
 /* ---------- start ---------- */
 function start(hot){if(hot&&hot.xp!=null)S=Object.assign(blank(),hot);petInit();migrate3();hadBadges=new Set(BADGES.filter(b=>b[2](S)).map(b=>b[0]));lastRank=rankOf(S.xp).i;
