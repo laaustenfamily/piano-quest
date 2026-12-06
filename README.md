@@ -6,8 +6,10 @@ Live at **https://laaustenfamily.github.io/piano-quest/** (iPad: open in Safari,
 
 ## Features
 
-- Built-in songs: public-domain hymns, classics and Christmas carols, plus an original pop-style practice song.
-- Lessons from finding middle C to the four-chord pop loop and reading chord charts.
+- Built-in songs: public-domain hymns, classics and Christmas carols, plus original pop, worship and lo-fi songs.
+- Six lesson stages (foundations, scales and keys, chords, rhythm patterns, licks and fills in several styles, reading and band skills), each finished by a test without glowing keys.
+- Printable certificates, a kawaii penguin buddy with unlockable outfits, daily quests, weekly challenges and games (Note Hunt, Ear Detective, Scale Sprint).
+- Learn a melody from sheet music: upload a MusicXML (.musicxml/.mxl) lead sheet.
 - Add songs from a chord chart (paste from Ultimate Guitar, church chord sheets or ChordPro files), with capo handling and an "easiest piano key" option.
 - Play along with a recording you own: the chords are detected in the browser.
 - Listens through the microphone (one note at a time) or a USB piano (Chrome or Edge on a computer).
