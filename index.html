@@ -149,6 +149,24 @@ main{padding:20px 0 48px}
 .err{color:var(--coral);font-weight:800}
 .modal{position:fixed;inset:0;background:rgba(20,12,40,.55);display:none;place-items:center;z-index:20;padding:16px}
 .modal.on{display:grid}
+.navgap{flex:1 0 8px}
+.navb{flex:none;align-self:center;background:rgba(255,255,255,.14);color:inherit;border:0;border-radius:12px;padding:7px 12px;font-weight:800;font-size:14px;min-height:36px;box-shadow:none;margin:0 0 4px;cursor:pointer;white-space:nowrap}
+.navb[aria-pressed="true"]{background:#7cc4ff;color:#0b2545}
+#pName{cursor:pointer}
+.who-box{max-width:460px;text-align:left}.who-box h2{text-align:center}.who-box h3{font-size:17px;margin:16px 0 6px}
+#whoList{display:grid;gap:8px}
+.whoP{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;color:inherit;box-shadow:none;margin:0;min-height:60px;font:inherit;cursor:pointer}
+.whoP b{font-size:19px;display:block}.whoP .small{display:block}.whoP .av{font-size:30px;flex:none}
+.whoP.now{border-color:var(--blue);background:#eef6ff}.whoP .tag{margin-left:auto;font-size:12px;font-weight:800;color:var(--blue);flex:none}
+.whoAddRow{display:flex;gap:8px}.whoAddRow input{flex:1;min-width:0;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid var(--line)}
+#whoErr{color:#b42318;min-height:1em;margin:4px 0 0}
+.plRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}.plRow b{min-width:120px}.plRow button{margin-left:auto}
+html,body{overscroll-behavior:none}
+/* focus mode: hide the score bar so the page needs less scrolling */
+body.focus header .hud{display:none}
+body.focus header{padding-top:4px}
+body.focus nav{margin-top:2px}
+body.focus nav a{padding:7px 12px}
 .modal .box{background:var(--card);border-radius:26px;padding:26px;max-width:420px;width:100%;text-align:center}
 .modal h2{font-size:42px}
 .modal .stars{font-size:44px}
@@ -293,7 +311,7 @@ button:active{box-shadow:none}
     <div class="hud">
       <svg class="ring" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="33" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="9"/><circle id="ringArc" cx="40" cy="40" r="33" fill="none" stroke="#7cc4ff" stroke-width="9" stroke-linecap="round" transform="rotate(-90 40 40)" stroke-dasharray="207" stroke-dashoffset="207"/><text id="ringNum" x="40" y="49" text-anchor="middle">1</text></svg>
       <div class="who">
-        <h1 id="pName">Player 1</h1>
+        <h1 id="pName" title="Change player">Player 1</h1>
         <div><span class="rank" id="pRank">Sprout</span> <span class="small" id="pNext"></span></div>
         <div class="bar"><i id="xpBar" style="width:0%"></i></div>
       </div>
@@ -312,6 +330,9 @@ button:active{box-shadow:none}
       <a href="#pet" data-v="pet">Penguin</a>
       <a href="#badges" data-v="badges">Awards</a>
       <a href="#parents" data-v="parents">For parents</a>
+      <span class="navgap"></span>
+      <button class="navb" id="bWho" type="button" aria-label="Change player">👥 <span id="whoLbl">Players</span></button>
+      <button class="navb" id="bFull" type="button" aria-pressed="false">⛶ <span id="fullLbl">Full screen</span></button>
     </nav>
   </div>
 </header>
@@ -384,7 +405,7 @@ button:active{box-shadow:none}
     <div class="grid" id="songGrid"></div>
     <h3 class="sect">Christmas carols</h3>
     <div class="grid" id="xmasGrid"></div>
-    <h3 class="sect" id="mineHead">Her songs</h3>
+    <h3 class="sect" id="mineHead">My songs</h3>
     <div class="linkrow"><input id="pasteIn" placeholder="Got a song link? Paste it here" autocomplete="off" aria-label="Song link"><button class="alt" id="pasteGo">Add songs</button><button class="alt" id="sendAll" hidden>Send all</button></div>
     <div class="small" id="pasteErr" role="status"></div>
     <div class="grid" id="mineGrid"></div>
@@ -469,7 +490,10 @@ button:active{box-shadow:none}
 
   <section class="view prose" id="v-parents">
     <h2 style="font-size:36px">For parents</h2>
-    <h3>Player name</h3>
+    <h3>Players</h3>
+    <p>Up to 4 people can each have their own Piano Quest on this iPad, with their own stars, songs, penguin and certificates. Tap <b>👥</b> at the top to switch or add a player.</p>
+    <div id="plList"></div>
+    <h3>Name of the person playing now</h3>
     <input id="nameIn" maxlength="24" style="font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);width:min(100%,320px)">
     <h3>How the levels build toward a worship team</h3>
     <ol>
@@ -521,6 +545,11 @@ button:active{box-shadow:none}
 
 <div class="modal" id="modal"><div class="box"><h2 id="mTitle">Great job!</h2><div class="stars" id="mStars"></div><div class="pic" id="mPic"></div><p id="mText"></p><div class="act"><button id="mAgain">Play again</button><button class="alt" id="mPoster">My poster</button><button class="go" id="mNext">Next</button></div></div></div>
 <div class="modal" id="report" role="dialog" aria-modal="true" aria-labelledby="repH"><div class="box rep"><h2 id="repH">My practice poster</h2><img id="repImg" alt=""><p class="small" id="repMsg" aria-live="polite"></p><div class="act"><button class="alt" id="repPrint">Print</button><button class="alt" id="repSave">Save picture</button><button id="repEnd">Finish this practice</button><button class="go" id="repClose">Close</button></div></div></div>
+<div class="modal" id="whoM" role="dialog" aria-modal="true" aria-labelledby="whoH"><div class="box who-box"><h2 id="whoH">Who's playing?</h2><div id="whoList"></div>
+<div id="whoAdd"><h3>Add a player</h3><div class="whoAddRow"><input id="whoName" maxlength="24" placeholder="Name" aria-label="New player's name"><button class="go" id="whoGo" type="button">Add</button></div>
+<label class="small" id="whoCopyL"><input type="checkbox" id="whoCopy" checked> <span id="whoCopyT">Give them the same added songs</span></label><p class="small" id="whoErr" aria-live="polite"></p></div>
+<p class="small" id="whoFull" hidden>That's 4 players, the most this page holds. Remove one in For parents to add someone new.</p>
+<div class="act"><button class="alt" id="whoClose" type="button">Close</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -690,7 +719,14 @@ const GOAL=50;
 /* ---------- progress ---------- */
 const blank=()=>({name:'Player 1',xp:0,lessons:{},songs:{},days:{},notes:0,songsDone:0,custom:[],unlockAll:false,last:{type:'song',id:'brighter',L:1},best:0,pet:{name:'Pip',wear:{bg:'ice'},seen:null,stage:null},sess:null,sessions:[],today:null,quests:{total:0,full:0},wk:null,wins:0,games:{},bandDone:0,bestCombo:0,opts:{staff:false,fingers:true,timing:false,metro:true},certs:{}});
 let S=blank();
-try{const l=JSON.parse(localStorage.getItem('pianoQuest'));if(l&&typeof l==='object')S=Object.assign(blank(),l)}catch(e){}
+/* players: player p1 keeps the original 'pianoQuest' key, so existing progress stays where it is */
+const PKEY=id=>id==='p1'?'pianoQuest':'pianoQuest:'+id;
+function readPlayers(){let o=null;try{o=JSON.parse(localStorage.getItem('pianoQuestPlayers'))}catch(e){}
+  if(!o||!Array.isArray(o.ids)||!o.ids.length)o={cur:'p1',ids:['p1']};o.ids=o.ids.filter(x=>typeof x==='string').slice(0,4);if(!o.ids.length)o.ids=['p1'];if(!o.ids.includes(o.cur))o.cur=o.ids[0];return o}
+let PL=readPlayers();
+const savePlayers=()=>{try{localStorage.setItem('pianoQuestPlayers',JSON.stringify(PL))}catch(e){}};
+function readState(id){try{const l=JSON.parse(localStorage.getItem(PKEY(id)));if(l&&typeof l==='object')return l}catch(e){}return null}
+{const l=readState(PL.cur);if(l)S=Object.assign(blank(),l)}
 const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function streak(s){let n=0;const d=new Date();if(!s.days[dkey(d)])d.setDate(d.getDate()-1);while(s.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
 const totalStars=s=>Object.values(s.songs).reduce((a,o)=>a+Object.values(o).reduce((x,y)=>x+y,0),0)+Object.values(s.lessons).reduce((a,v)=>a+(+v||0),0);
@@ -701,7 +737,7 @@ function countNote(){S.notes++;const t=today();const was=S.days[t]||0;S.days[t]=
 
 let ref=null,writing=false,again=false,cloudT=null;
 function flush(){if(!ref)return;if(writing){again=true;return}writing=true;ref.set({state:JSON.parse(JSON.stringify(S))}).catch(()=>{}).finally(()=>{writing=false;if(again){again=false;flush()}})}
-function save(){try{localStorage.setItem('pianoQuest',JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(flush,2500)}
+function save(){try{localStorage.setItem(PKEY(PL.cur),JSON.stringify(S))}catch(e){}clearTimeout(cloudT);cloudT=setTimeout(flush,2500)}
 
 /* audio files stay on this device (IndexedDB), with an in-memory fallback */
 const MEM={};
@@ -1038,7 +1074,43 @@ async function analyse(file,prog){const a=ac();const raw=await file.arrayBuffer(
   return {segs,key:key.endsWith('m')?key.slice(0,-1)+' minor':key+' major',dur:dec.duration}}
 
 /* ---------- other controls ---------- */
-$('#nameIn').addEventListener('input',e=>{S.name=e.target.value.trim()||'Player 1';renderHUD();save()});
+$('#nameIn').addEventListener('input',e=>{S.name=e.target.value.trim()||'Player 1';renderHUD();save();renderPlayers()});
+/* ---------- players ---------- */
+const AV=['🎹','🎸','🥁','🎺'];
+function pInfo(id){const s=id===PL.cur?S:Object.assign(blank(),readState(id)||{});return {id,name:s.name||'Player',xp:+s.xp||0,stars:totalStars(s),rank:rankOf(+s.xp||0).t,songs:(s.custom||[]).filter(c=>c.kind==='lead'||c.kind==='chart')}}
+function renderPlayers(){const many=PL.ids.length>1;$('#whoLbl').textContent=many?S.name:'Players';
+  $('#whoList').innerHTML=PL.ids.map((id,i)=>{const p=pInfo(id);return `<button class="whoP${id===PL.cur?' now':''}" data-p="${id}" type="button"><span class="av" aria-hidden="true">${AV[i%4]}</span><span><b>${esc(p.name)}</b><span class="small">${esc(p.rank)} · ${p.xp} XP · ${p.stars} ★</span></span>${id===PL.cur?'<span class="tag">Playing now</span>':''}</button>`}).join('');
+  $('#whoList').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>switchPlayer(b.dataset.p));
+  const full=PL.ids.length>=4;$('#whoAdd').hidden=full;$('#whoFull').hidden=!full;
+  const mine=pInfo(PL.cur).songs.length;$('#whoCopyL').hidden=!mine;$('#whoCopyT').textContent=`Give them ${S.name}'s ${mine} added song${mine===1?'':'s'}`;
+  $('#plList').innerHTML=PL.ids.map(id=>{const p=pInfo(id);return `<div class="plRow"><b>${esc(p.name)}</b><span class="small">${esc(p.rank)} · ${p.xp} XP · ${p.stars} ★ · ${p.songs.length} added song${p.songs.length===1?'':'s'}</span>${id===PL.cur?'<span class="small"><b>Playing now</b></span>':`<button class="alt" data-rm="${id}" type="button">Remove</button>`}</div>`}).join('');
+  $('#plList').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>removePlayer(b.dataset.rm))}
+function openWho(){$('#whoErr').textContent='';$('#whoName').value='';renderPlayers();$('#whoM').classList.add('on')}
+function closeWho(){$('#whoM').classList.remove('on')}
+function switchPlayer(id){if(!PL.ids.includes(id))return;if(id===PL.cur){closeWho();return}
+  try{stopAll()}catch(e){}save();PL.cur=id;savePlayers();S=Object.assign(blank(),readState(id)||{});cur=null;
+  closeWho();start({});go('play');renderPlayers();toast(`Hi ${S.name}! Your progress is loaded.`)}
+function addPlayer(){const name=$('#whoName').value.trim();if(!name){$('#whoErr').textContent='Type their name first.';$('#whoName').focus();return}
+  if(PL.ids.length>=4)return;if(PL.ids.some(id=>pInfo(id).name.toLowerCase()===name.toLowerCase())){$('#whoErr').textContent='There is already a player with that name.';return}
+  const id='p'+Date.now().toString(36);const n=Object.assign(blank(),{name,v:3});
+  if($('#whoCopy').checked&&!$('#whoCopyL').hidden)n.custom=JSON.parse(JSON.stringify(pInfo(PL.cur).songs));
+  if(n.custom.length)n.last={type:'song',id:n.custom[0].id,L:1};
+  try{localStorage.setItem(PKEY(id),JSON.stringify(n))}catch(e){$('#whoErr').textContent='This iPad is out of space for a new player.';return}
+  PL.ids.push(id);savePlayers();switchPlayer(id)}
+function removePlayer(id){if(id===PL.cur||!PL.ids.includes(id))return;const p=pInfo(id);
+  if(!confirm(`Remove ${p.name}? Their stars, songs and certificates on this iPad will be deleted.`))return;
+  try{localStorage.removeItem(PKEY(id))}catch(e){}PL.ids=PL.ids.filter(x=>x!==id);savePlayers();renderPlayers();toast(`${p.name} was removed.`)}
+$('#bWho').onclick=openWho;$('#pName').onclick=openWho;$('#whoClose').onclick=closeWho;$('#whoGo').onclick=addPlayer;
+$('#whoName').onkeydown=e=>{if(e.key==='Enter')addPlayer()};$('#whoM').onclick=e=>{if(e.target.id==='whoM')closeWho()};
+/* ---------- full screen / focus mode ---------- */
+function fsEl(){return document.fullscreenElement||document.webkitFullscreenElement}
+function setFocus(on){document.body.classList.toggle('focus',on);$('#bFull').setAttribute('aria-pressed',on);$('#fullLbl').textContent=on?'Exit full screen':'Full screen';
+  try{on?localStorage.setItem('pqFocus','1'):localStorage.removeItem('pqFocus')}catch(e){}setTimeout(fitH,50);setTimeout(fitH,400)}
+async function goFull(){const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(rq){try{await rq.call(el)}catch(e){}}}
+$('#bFull').onclick=async()=>{if(document.body.classList.contains('focus')){setFocus(false);const ex=document.exitFullscreen||document.webkitExitFullscreen;if(fsEl()&&ex){try{await ex.call(document)}catch(e){}}return}
+  setFocus(true);await goFull();if(!fsEl())toast('Full screen is on: the score bar is hidden to make room. This app keeps its own address bar.')};
+try{if(localStorage.getItem('pqFocus'))setFocus(true)}catch(e){}
 $('#optUnlock').onchange=e=>{S.unlockAll=e.target.checked;save();renderAll()};
 $('#bReset').onclick=e=>{const b=e.currentTarget;if(!b.dataset.confirm){b.dataset.confirm=1;b.textContent='Tap again to erase everything';$('#resetMsg').textContent='This cannot be undone.';return}
   for(const c of S.custom)blobDel(c.id);S=blank();hadBadges=new Set();lastRank=0;delete b.dataset.confirm;b.textContent='Reset all progress';$('#resetMsg').textContent='Progress reset.';save();flush();renderAll();load('song','brighter',1);go('parents')};
@@ -1679,8 +1751,8 @@ const sameSong=(a,b)=>a.kind===b.kind&&a.t===b.t&&JSON.stringify(a.ev||a.text)==
 async function addFromCode(code){const list=await songsFromCode(code);let added=0,first=null;
   for(const c of list){const have=S.custom.find(x=>sameSong(x,c));if(have){first=first||have.id;continue}const id=newId();S.custom.push(Object.assign({id},c));added++;first=first||id}
   if(added){save();checkBadges()}renderSongs();
-  if(list.length===1){toast(added?`Added “${list[0].t}” to Her songs!`:`“${list[0].t}” is already in Her songs.`);load('song',first,1)}
-  else{toast(added?`Added ${added} new song${added===1?'':'s'} to Her songs!${added<list.length?` (${list.length-added} ${list.length-added===1?'was':'were'} already there.)`:''}`:'All of those songs are already in Her songs.');go('songs');setTimeout(()=>$('#mineHead').scrollIntoView({behavior:'smooth'}),60)}
+  if(list.length===1){toast(added?`Added “${list[0].t}” to My songs!`:`“${list[0].t}” is already in My songs.`);load('song',first,1)}
+  else{toast(added?`Added ${added} new song${added===1?'':'s'} to My songs!${added<list.length?` (${list.length-added} ${list.length-added===1?'was':'were'} already there.)`:''}`:'All of those songs are already in My songs.');go('songs');setTimeout(()=>$('#mineHead').scrollIntoView({behavior:'smooth'}),60)}
   return list}
 async function shareUrl(url,title){if(navigator.share){try{await navigator.share({title,text:`Piano Quest: ${title}`,url});return}catch(e){if(e&&e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(url);toast('Link copied. Paste it into a message to send it.')}catch(e){$('#pasteIn').value=url;$('#pasteIn').select();toast('Copy the link from the box above to send it.')}}
@@ -1700,10 +1772,11 @@ function start(hot){if(hot&&hot.xp!=null)S=Object.assign(blank(),hot);petInit();
   const hv=location.hash.slice(1),isAdd=hv.startsWith('add=');renderAll();const l=S.last||{};const ok=l.type==='lesson'?LESSONS.some(x=>x.id===l.id):!!songById(l.id);ok?load(l.type,l.id,l.L):load('song','brighter',1);if(isAdd)linkFromHash('#'+hv);else go(hv||'play')}
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+renderPlayers();if(PL.ids.length>1&&!location.hash.startsWith('#add='))setTimeout(openWho,300);
 
 (async()=>{try{if(!window.claude?.use)return;const [db,u]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);if(!db||!u)return;const id=await u.id();if(!id)return;
   const r=db.collection('data/users/'+id).doc('progress');const snap=await r.get();ref=r;
-  const d=snap.exists?snap.data():null;if(d&&d.state&&typeof d.state==='object'&&(+d.state.xp||0)>S.xp){S=Object.assign(blank(),JSON.parse(JSON.stringify(d.state)));try{localStorage.setItem('pianoQuest',JSON.stringify(S))}catch(e){}start({})}else flush();
+  const d=snap.exists?snap.data():null;if(d&&d.state&&typeof d.state==='object'&&(+d.state.xp||0)>S.xp){S=Object.assign(blank(),JSON.parse(JSON.stringify(d.state)));try{localStorage.setItem(PKEY(PL.cur),JSON.stringify(S))}catch(e){}start({})}else flush();
   $('#syncNote').textContent='Progress and chord charts are saved to your Claude account, so they follow her to other devices where you are signed in. Recordings stay on the device they were added on.'}catch(e){ref=null}})();
 }
 </script>
